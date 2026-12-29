@@ -1,0 +1,149 @@
+{
+  "archive_root": "insurance-sales",
+  "built_at": "2026-11-10T11:15:07+00:00",
+  "entrypoint": "SKILL.md",
+  "files": {
+    "LICENSE": {
+      "bytes": 1092,
+      "sha256": "2d2a84e2dea381b56348c393ccd952c9426ca7c0d9583230a63816cf816f93d0"
+    },
+    "README.md": {
+      "bytes": 1065,
+      "sha256": "ff3b35d42d2082a98775318c8dd5d95864ad0be7264bc1e569104cf76d8d8be7"
+    },
+    "SKILL.md": {
+      "bytes": 16374,
+      "sha256": "bcbe9964be323e20b2c690ce8f50734e3dd0a8a36fd63f4faba6f1ccb42d73cd"
+    },
+    "agents/openai.yaml": {
+      "bytes": 372,
+      "sha256": "30445f72f4b0924f38b8a2ce3c18d9b92d72af5c42af7257b1139e5b0018dbb5"
+    },
+    "examples/consider-premium-output.json": {
+      "bytes": 2907,
+      "sha256": "32fad0837976058754a1bf2d10f9538833be17c2b283cdd22df2b3fe92882c68"
+    },
+    "examples/consider-premium.json": {
+      "bytes": 634,
+      "sha256": "7ed9b20361bf8d3917f569c277b09030485a1589926fd77aa1db949c0ce7d69d"
+    },
+    "examples/consider-premium.md": {
+      "bytes": 3623,
+      "sha256": "27a886f63e4866d84441bfccdf7fee23089f138ec99219447d5928bfe07092c0"
+    },
+    "examples/incomplete-plans-output.json": {
+      "bytes": 6210,
+      "sha256": "8ae861ab6ea9c7b8433bf1e7d1492fcf6e3da910757eda37a5d33f51b143368e"
+    },
+    "examples/incomplete-plans.json": {
+      "bytes": 1532,
+      "sha256": "5a8ddb7aac739b405d2b0a24bd21850fbcee072a0fc35d132d5e1cbe7395ff0a"
+    },
+    "examples/incomplete-plans.md": {
+      "bytes": 1999,
+      "sha256": "6937355fbd53333dfbb222f69ed2c8655a74d020b3c0e0cee4798a3c039cfeff"
+    },
+    "references/brand-profile.example.json": {
+      "bytes": 645,
+      "sha256": "f4e01a5a39701b48638e09501e9d75e2a65c6e5d0350b6705f1cbb13e64294c0"
+    },
+    "references/compliance/disclosures.md": {
+      "bytes": 2726,
+      "sha256": "73428ea2f434836f4ed884b5e43770162606041cc191c8a8b3e6c32d9f6cc78c"
+    },
+    "references/compliance/regions.json": {
+      "bytes": 4580,
+      "sha256": "71c4e2ccbec4a5d1f43e119826d141f9de7b1d017962de6be6a799c5646ec4ff"
+    },
+    "references/compliance/rules.md": {
+      "bytes": 4957,
+      "sha256": "ce919ecb4cd73697b63d423b7a33e3424e5238c26d3aa96cf06b1c2e480aed81"
+    },
+    "references/consultation-triage.md": {
+      "bytes": 4168,
+      "sha256": "7fa0d61e86cc3c1e87d7d9ba1c921bb56c4e3bf1675d0d125a7ca54f1813b377"
+    },
+    "references/contracts/client-context.schema.json": {
+      "bytes": 5596,
+      "sha256": "d100f983ae4bf4ca852b77f369c9eeb0eebcb238aef8cdc96f3e9e3271b1bc90"
+    },
+    "references/contracts/evidence.schema.json": {
+      "bytes": 2309,
+      "sha256": "d62b312474eb6fdac79cb6ac4ea380f029723f5296b54bfd86df455f5982d822"
+    },
+    "references/contracts/handoff.schema.json": {
+      "bytes": 3439,
+      "sha256": "639a641491494cd2956d048d77ce724d81ab58f11629e2425d6d974955176c82"
+    },
+    "references/contracts/lead.schema.json": {
+      "bytes": 3224,
+      "sha256": "61b2c72ec697092f0dc6651093e9e4f262170d5f01da94ea49cbecedbb95a22a"
+    },
+    "references/contracts/task-result.schema.json": {
+      "bytes": 5635,
+      "sha256": "be4f556c519486b348e001a5143611c33fc1f6de1079771dbcde9ed9022ca500"
+    },
+    "references/needs-and-communication.md": {
+      "bytes": 4585,
+      "sha256": "1b976d148fa73ae26175dc8c4b88da257ae90fe36ecc477daf1af64b8c03fd5e"
+    },
+    "references/output-templates.md": {
+      "bytes": 5719,
+      "sha256": "d74295dc7f1eaf3c3ad0fa844a83c98493ee3fca52657230147cbd2bccfa90a4"
+    },
+    "references/plan-explanation-and-objections.md": {
+      "bytes": 5067,
+      "sha256": "1d702caed92e020797e342c1e27436ab1bba3807bfedc593f6757c061a88e809"
+    },
+    "references/routing.md": {
+      "bytes": 4779,
+      "sha256": "bd006cd9c663997f208f52f82818e7994b3a6892c9df39252259b2bd612885a8"
+    },
+    "references/sales-review-and-coaching.md": {
+      "bytes": 3492,
+      "sha256": "439213dd6f8e8957e57611044b32bec9e852cba1fcff3587a4a4fad09147c1ab"
+    },
+    "scripts/_lib/insurance_skills/__init__.py": {
+      "bytes": 89,
+      "sha256": "da5cb0aa46c74702ee9587cc84da8c48338d38104f5a8164f4268fd619738775"
+    },
+    "scripts/_lib/insurance_skills/evidence.py": {
+      "bytes": 2830,
+      "sha256": "126ed9da6838851403438668a2cb9461f0d65ffcd01c700913e83a650c0c37fa"
+    },
+    "scripts/_lib/insurance_skills/handoff.py": {
+      "bytes": 10697,
+      "sha256": "f948f06120fe7f3aaea208ade4a0d3deff1d2ca4355bdd04fa4358d3c441c5a1"
+    },
+    "scripts/_lib/insurance_skills/privacy.py": {
+      "bytes": 5394,
+      "sha256": "4f89ef90bb0f637131214041d4ce6caf3d0ca27402350f618d02846a54045857"
+    },
+    "scripts/_lib/insurance_skills/task_result.py": {
+      "bytes": 2098,
+      "sha256": "0d40435613e044ee12edaa607073ce20f186e861968a77166a4654ba89cdc752"
+    },
+    "scripts/compare_plans.py": {
+      "bytes": 10277,
+      "sha256": "b4fb55f5bb996738b039f3d8250efcb29325d7c8d981a87309db67566f89bc80"
+    },
+    "scripts/conversation_review.py": {
+      "bytes": 16882,
+      "sha256": "b8d247318038ee92fb065971817e31651e83c3b6652b4a1e6a0dccee84f210b5"
+    }
+  },
+  "formats": {
+    "html": "optional",
+    "json": true,
+    "markdown": true,
+    "pdf": false,
+    "pptx": false
+  },
+  "license": "MIT",
+  "name": "insurance-sales",
+  "package_schema_version": "1.0.0",
+  "python_requires": ">=3.11",
+  "runtime_dependencies": [],
+  "shared_assets_bundled": true,
+  "version": "1.0.0"
+}

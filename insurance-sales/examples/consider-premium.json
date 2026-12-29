@@ -1,0 +1,21 @@
+{
+  "task_id": "TASK-S-DEMO-001",
+  "case_id": "CASE-S-DEMO-001",
+  "jurisdiction": "UNKNOWN",
+  "consent_status": "explicit",
+  "objective": "判断客户当前阶段，准备一条不施压的参考回复",
+  "known_fields": ["客户主动咨询", "客户提到保费负担"],
+  "source_refs": ["EV-S-001"],
+  "messages": [
+    {
+      "message_id": "M001",
+      "speaker": "client",
+      "text": "我再考虑一下，现在主要觉得保费有点贵。"
+    },
+    {
+      "message_id": "M002",
+      "speaker": "advisor",
+      "text": "这个产品保障很全，现在不买以后可能就没这个条件了。"
+    }
+  ]
+}

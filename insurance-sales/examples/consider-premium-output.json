@@ -1,0 +1,95 @@
+{
+  "advisor_pressure_phrases": [
+    "现在不买以后"
+  ],
+  "case_id": "CASE-S-DEMO-001",
+  "consent_status": "explicit",
+  "human_review_required": true,
+  "jurisdiction": "UNKNOWN",
+  "limits": "Deterministic signal scan only. It cannot verify product facts, consent, or the client's actual reasons. A human must review before sending.",
+  "metrics": {
+    "advisor_questions": 0,
+    "advisor_turns": 1,
+    "client_turns": 1,
+    "messages": 2
+  },
+  "missing_information": [
+    "所在地区",
+    "预算口径",
+    "保障目标",
+    "已有保障",
+    "决策角色",
+    "比较对象",
+    "决定时间"
+  ],
+  "next_action": "先发送一个区分性澄清问题，不推荐具体产品；补齐关键信息后再判断。",
+  "privacy_findings": {},
+  "proceed": "yellow",
+  "quality_checks": [
+    {
+      "check": "no_purchase_certainty",
+      "status": "pass"
+    },
+    {
+      "check": "facts_and_inferences_separated",
+      "status": "pass"
+    },
+    {
+      "check": "no_coercive_language",
+      "status": "fail"
+    },
+    {
+      "check": "privacy_redaction",
+      "status": "pass"
+    },
+    {
+      "check": "consent_recorded",
+      "status": "pass"
+    }
+  ],
+  "reference_reply": "可以，先不用急着定。我想确认一下：你说的“贵”，是总保费超出预算，还是担心要缴很多年？这两种情况对应的调整方式不一样。不方便说具体数字也没关系，只告诉我更接近哪一种就可以。",
+  "risk_flags": [
+    "advisor_pressure_language",
+    "price_objection_unclarified"
+  ],
+  "signals": {
+    "considering": [
+      "再考虑",
+      "考虑一下"
+    ],
+    "price": [
+      "贵"
+    ]
+  },
+  "stage_hypothesis": {
+    "alternative_explanations": [
+      "预算约束",
+      "保障价值不清",
+      "缴费期压力",
+      "需要家人商量",
+      "礼貌结束"
+    ],
+    "confidence": "low",
+    "disclaimer": "This is a hypothesis derived from quoted language, not a fact about the client's mind, intent, or likelihood to buy.",
+    "evidence": [
+      "我再考虑一下，现在主要觉得保费有点贵。"
+    ],
+    "stage": "considering"
+  },
+  "status": "needs_review",
+  "suggested_questions": [
+    {
+      "purpose": "区分总预算、年度支出与长期缴费压力，避免直接假设只是价格问题。",
+      "question": "你说的“贵”，是总保费超出预算，还是担心要缴很多年？"
+    },
+    {
+      "purpose": "确认目标，避免先讲产品。",
+      "question": "这次最想先解决的是什么担心？比如已有保障看不清、家庭责任变化，还是费用安排。"
+    },
+    {
+      "purpose": "判断是否需要整理已有保障，同时保护隐私。",
+      "question": "目前家里已有哪类保障？不需要提供保单号或个人信息，按类别说就可以。"
+    }
+  ],
+  "task_id": "TASK-S-DEMO-001"
+}

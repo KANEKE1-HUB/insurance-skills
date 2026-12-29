@@ -1,0 +1,68 @@
+{
+  "collection": "家庭保障通用知识库（虚构演示）",
+  "as_of": "2026-11-10",
+  "owner": "knowledge-owner-role",
+  "review_cycle_days": 180,
+  "entries": [
+    {
+      "id": "KB-DEMO-001",
+      "title": "等待期的通用概念",
+      "source_type": "policy_document",
+      "source_ref": "DEMO-TERMS-2026",
+      "source_version": "v1.0",
+      "source_date": "2026-01-01",
+      "jurisdiction": "GENERAL",
+      "owner": "knowledge-owner-role",
+      "structured": true,
+      "retrievable": true,
+      "tags": ["等待期", "条款", "通用概念"],
+      "claims": [
+        {
+          "text": "等待期内是否承担责任，以具体合同条款为准。",
+          "verified": true,
+          "location": "第 3 章第 2 条"
+        }
+      ],
+      "conflicts": [],
+      "review_due": "2027-01-01"
+    },
+    {
+      "id": "KB-DEMO-002",
+      "title": "续保条件的核对方法",
+      "source_type": "internal_sop",
+      "source_ref": "DEMO-SOP-2026",
+      "source_version": "v2.0",
+      "source_date": "2026-03-01",
+      "jurisdiction": "GENERAL",
+      "owner": "knowledge-owner-role",
+      "structured": true,
+      "retrievable": true,
+      "tags": ["续保", "服务流程"],
+      "claims": [
+        {
+          "text": "续保是否成功及费率是否变化，须以合同和保险公司书面通知为准。",
+          "verified": true,
+          "location": "服务流程第 4 节"
+        }
+      ],
+      "conflicts": [],
+      "review_due": "2027-01-01"
+    }
+  ],
+  "retrieval_tests": [
+    {
+      "question": "等待期内出险怎么办？",
+      "expected_entry": "KB-DEMO-001",
+      "passed": true,
+      "returned_citation": true,
+      "stated_limits": true
+    },
+    {
+      "question": "续保一定成功吗？",
+      "expected_entry": "KB-DEMO-002",
+      "passed": true,
+      "returned_citation": true,
+      "stated_limits": true
+    }
+  ]
+}

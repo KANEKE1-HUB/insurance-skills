@@ -1,0 +1,133 @@
+{
+  "archive_root": "insurance-growth",
+  "built_at": "2026-11-10T11:15:06+00:00",
+  "entrypoint": "SKILL.md",
+  "files": {
+    "LICENSE": {
+      "bytes": 1092,
+      "sha256": "2d2a84e2dea381b56348c393ccd952c9426ca7c0d9583230a63816cf816f93d0"
+    },
+    "README.md": {
+      "bytes": 1067,
+      "sha256": "ae02653176c879a7ddfc567a56a6fe08f3bef4fcef625228d6f619bb5bb314f0"
+    },
+    "SKILL.md": {
+      "bytes": 15275,
+      "sha256": "f8e87ff3853817147bb7f451176b19e49d6b06de3ba5d7baef3f459c1ffdedaa"
+    },
+    "agents/openai.yaml": {
+      "bytes": 298,
+      "sha256": "ce14b535c480de6dc7e58dbd3b9bc231659819674e3f38e8430e40c26f009c2a"
+    },
+    "examples/content-quality-output.json": {
+      "bytes": 868,
+      "sha256": "5e84750be779dd9ed95cf30a6e24d8a5fd191fc68ab06d9b720d7aaea080d072"
+    },
+    "examples/family-cover-content.json": {
+      "bytes": 2484,
+      "sha256": "c6726c1e304fc9f3e0a6f652d5243288af6927f7da69b2125039f26e58bd7fc8"
+    },
+    "examples/family-cover-content.md": {
+      "bytes": 4103,
+      "sha256": "deffbff3db2a79a7658bfa7ee5aad3b342eea25f4631c9b64b54e7b5323f8263"
+    },
+    "references/brand-and-content-strategy.md": {
+      "bytes": 5352,
+      "sha256": "693ddce65d1b4ad71de2c02f39f2862266d9b9b3ba05b37e4074b3d6ae63113f"
+    },
+    "references/brand-profile.example.json": {
+      "bytes": 645,
+      "sha256": "f4e01a5a39701b48638e09501e9d75e2a65c6e5d0350b6705f1cbb13e64294c0"
+    },
+    "references/compliance/disclosures.md": {
+      "bytes": 2726,
+      "sha256": "73428ea2f434836f4ed884b5e43770162606041cc191c8a8b3e6c32d9f6cc78c"
+    },
+    "references/compliance/regions.json": {
+      "bytes": 4580,
+      "sha256": "71c4e2ccbec4a5d1f43e119826d141f9de7b1d017962de6be6a799c5646ec4ff"
+    },
+    "references/compliance/rules.md": {
+      "bytes": 4957,
+      "sha256": "ce919ecb4cd73697b63d423b7a33e3424e5238c26d3aa96cf06b1c2e480aed81"
+    },
+    "references/contracts/client-context.schema.json": {
+      "bytes": 5596,
+      "sha256": "d100f983ae4bf4ca852b77f369c9eeb0eebcb238aef8cdc96f3e9e3271b1bc90"
+    },
+    "references/contracts/evidence.schema.json": {
+      "bytes": 2309,
+      "sha256": "d62b312474eb6fdac79cb6ac4ea380f029723f5296b54bfd86df455f5982d822"
+    },
+    "references/contracts/handoff.schema.json": {
+      "bytes": 3439,
+      "sha256": "639a641491494cd2956d048d77ce724d81ab58f11629e2425d6d974955176c82"
+    },
+    "references/contracts/lead.schema.json": {
+      "bytes": 3224,
+      "sha256": "61b2c72ec697092f0dc6651093e9e4f262170d5f01da94ea49cbecedbb95a22a"
+    },
+    "references/contracts/task-result.schema.json": {
+      "bytes": 5635,
+      "sha256": "be4f556c519486b348e001a5143611c33fc1f6de1079771dbcde9ed9022ca500"
+    },
+    "references/output-templates.md": {
+      "bytes": 5067,
+      "sha256": "d2dbc047f22b4189bbbf4fcddbf7c9a91eb1fe40bbe40621fd38863d562e2b11"
+    },
+    "references/platform-playbook.md": {
+      "bytes": 4359,
+      "sha256": "0e40bab9ee9f988467dba912249c488f7f827b779b8c1c72467b51e6d81cac4b"
+    },
+    "references/positioning-and-audience.md": {
+      "bytes": 5262,
+      "sha256": "2c2cc8c9ee271525c01ec6c390a7af2444d255c598d28319050d424ec5e8e8d7"
+    },
+    "references/quality-and-review.md": {
+      "bytes": 4550,
+      "sha256": "5eda4712f0bd363a6840dacfc32049b748563282831f10d202e767861a3c3fda"
+    },
+    "references/routing.md": {
+      "bytes": 4779,
+      "sha256": "bd006cd9c663997f208f52f82818e7994b3a6892c9df39252259b2bd612885a8"
+    },
+    "scripts/_lib/insurance_skills/__init__.py": {
+      "bytes": 89,
+      "sha256": "da5cb0aa46c74702ee9587cc84da8c48338d38104f5a8164f4268fd619738775"
+    },
+    "scripts/_lib/insurance_skills/evidence.py": {
+      "bytes": 2830,
+      "sha256": "126ed9da6838851403438668a2cb9461f0d65ffcd01c700913e83a650c0c37fa"
+    },
+    "scripts/_lib/insurance_skills/handoff.py": {
+      "bytes": 10697,
+      "sha256": "f948f06120fe7f3aaea208ade4a0d3deff1d2ca4355bdd04fa4358d3c441c5a1"
+    },
+    "scripts/_lib/insurance_skills/privacy.py": {
+      "bytes": 5394,
+      "sha256": "4f89ef90bb0f637131214041d4ce6caf3d0ca27402350f618d02846a54045857"
+    },
+    "scripts/_lib/insurance_skills/task_result.py": {
+      "bytes": 2098,
+      "sha256": "0d40435613e044ee12edaa607073ce20f186e861968a77166a4654ba89cdc752"
+    },
+    "scripts/content_quality.py": {
+      "bytes": 13125,
+      "sha256": "bbb1b291e951e67754f1a055a404305fd664bb5d49092bc670a81a9785fdb4bd"
+    }
+  },
+  "formats": {
+    "html": "optional",
+    "json": true,
+    "markdown": true,
+    "pdf": false,
+    "pptx": false
+  },
+  "license": "MIT",
+  "name": "insurance-growth",
+  "package_schema_version": "1.0.0",
+  "python_requires": ">=3.11",
+  "runtime_dependencies": [],
+  "shared_assets_bundled": true,
+  "version": "1.0.0"
+}

@@ -1,0 +1,133 @@
+{
+  "version": "1.0.0",
+  "as_of": "2026-11-10",
+  "default_region": "UNKNOWN",
+  "regions": {
+    "CN_MAINLAND": {
+      "label": "中国大陆",
+      "currency": "CNY",
+      "locale": "zh-CN",
+      "default_tax_year": null,
+      "requires_local_verification": true,
+      "supported_domains": [
+        "generic_insurance_explanation",
+        "policy_service_checklist",
+        "retirement_cashflow_model"
+      ],
+      "disclosure_focus": [
+        "说明所引用资料的产品经营主体、条款版本和适用地区。",
+        "区分合同保证利益与演示/非保证利益，不承诺分红、结算利率或投资收益。",
+        "不把估算的社保养老金或企业年金当作官方核定结果。",
+        "不承诺核保、理赔、续保或费率结果。",
+        "涉及法律、税务、医疗问题时提示由当地持牌专业人士复核。"
+      ],
+      "data_notes": [
+        "个人养老金、社保计发和地方补贴规则会变化，使用前必须核对当期官方文件。",
+        "不得把其他地区产品、币种或税务规则直接套用到中国大陆。"
+      ]
+    },
+    "HK": {
+      "label": "中国香港",
+      "currency": "HKD",
+      "locale": "zh-HK",
+      "default_tax_year": null,
+      "requires_local_verification": true,
+      "supported_domains": [
+        "generic_insurance_explanation",
+        "policy_service_checklist",
+        "retirement_cashflow_model"
+      ],
+      "disclosure_focus": [
+        "说明产品经营主体、受监管活动范围及销售人员的当地资质需由持牌主体核验。",
+        "区分保证与非保证利益；演示价值不等于可实现价值。",
+        "涉及强积金/职业退休计划时，以现行官方规则和计划文件为准。",
+        "不承诺核保、理赔、续保或费率结果。",
+        "提示可能适用的冷静期、披露与税务事项须以合同和当期规则复核。"
+      ],
+      "data_notes": [
+        "币种、退休制度、税务与披露要求不得与中国大陆混用。",
+        "跨境销售与咨询的合规要求必须由当地持牌专业人士确认。"
+      ]
+    },
+    "GENERAL": {
+      "label": "通用/未指定制度",
+      "currency": "UNSPECIFIED",
+      "locale": "en",
+      "default_tax_year": null,
+      "requires_local_verification": true,
+      "supported_domains": [
+        "generic_insurance_explanation",
+        "retirement_cashflow_model",
+        "professional_workflow"
+      ],
+      "disclosure_focus": [
+        "只提供通用解释，不引用特定国家/地区的费率、税务或监管结论。",
+        "明确计算使用的币种、期间和假设。",
+        "在给出可执行建议前确认适用地区和产品文件。"
+      ],
+      "data_notes": [
+        "通用内容不能替代当地持牌建议。"
+      ]
+    },
+    "UNKNOWN": {
+      "label": "地区未知",
+      "currency": "UNSPECIFIED",
+      "locale": "zh-CN",
+      "default_tax_year": null,
+      "requires_local_verification": true,
+      "supported_domains": [
+        "generic_insurance_explanation",
+        "information_request"
+      ],
+      "disclosure_focus": [
+        "先询问产品或客户所在地区；在地区确认前不推断当地监管、税务、社保或产品规则。",
+        "只做概念性解释和资料整理，并明确标注通用性质。"
+      ],
+      "data_notes": [
+        "禁止把任何地区的具体规则默认应用到未知地区。"
+      ]
+    }
+  },
+  "shared_guardrails": {
+    "prohibited_claims": [
+      "保证收益",
+      "稳赚不赔",
+      "零风险高回报",
+      "肯定赔",
+      "百分之百理赔",
+      "保证承保",
+      "保证续保成功",
+      "今天不买就来不及",
+      "最后机会",
+      "guaranteed return",
+      "risk-free high return",
+      "guaranteed claim approval",
+      "guaranteed underwriting"
+    ],
+    "pressure_patterns": [
+      "不买就是不负责任",
+      "你不买会后悔",
+      "必须现在决定",
+      "仅限今天",
+      "错过就没有",
+      "别怪我没提醒"
+    ],
+    "requires_human_review": [
+      "核保结论",
+      "理赔结论",
+      "具体产品推荐",
+      "税务意见",
+      "法律意见",
+      "医疗建议",
+      "跨境销售合规",
+      "收益承诺"
+    ],
+    "fact_labels": {
+      "verified_fact": "已核实事实",
+      "client_statement": "客户陈述",
+      "advisor_inference": "顾问推断",
+      "assumption": "模型假设",
+      "unknown": "未知"
+    }
+  }
+}

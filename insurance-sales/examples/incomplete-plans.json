@@ -1,0 +1,51 @@
+{
+  "case_id": "CASE-S-COMPARE-001",
+  "jurisdiction": "UNKNOWN",
+  "currency": "CNY",
+  "plans": [
+    {
+      "id": "plan_a",
+      "label": "方案 A（虚构）",
+      "document_refs": ["DEMO-PLAN-A-2026-10", "DEMO-PLAN-A-SUMMARY"],
+      "terms": {
+        "product_jurisdiction": null,
+        "document_date": "2026-10-01",
+        "premium_term_years": 20,
+        "premium_amount": null,
+        "coverage_term": "至 80 岁",
+        "benefits": [
+          {"name": "身故责任", "description": "计划书摘要列出，定义待核对", "basis": "summary_only"}
+        ],
+        "exclusions": null,
+        "waiting_period": null,
+        "cash_value": null,
+        "guaranteed_benefits": null,
+        "non_guaranteed_benefits": null,
+        "renewal_terms": null,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "plan_b",
+      "label": "方案 B（虚构）",
+      "document_refs": ["DEMO-PLAN-B-2026-10"],
+      "terms": {
+        "product_jurisdiction": null,
+        "document_date": "2026-10-05",
+        "premium_term_years": 10,
+        "premium_amount": null,
+        "coverage_term": null,
+        "benefits": [
+          {"name": "身故责任", "description": "计划书摘要列出，保额定义待核对", "basis": "summary_only"}
+        ],
+        "exclusions": null,
+        "waiting_period": null,
+        "cash_value": null,
+        "guaranteed_benefits": null,
+        "non_guaranteed_benefits": null,
+        "renewal_terms": null,
+        "currency": "CNY"
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "case_id": "CASE-RET-DEMO",
+  "jurisdiction": "CN_MAINLAND",
+  "currency": "CNY",
+  "as_of": "2026-11-10",
+  "current_age": 45,
+  "retirement_age": 60,
+  "planning_end_age": 85,
+  "annual_spending_today": 120000,
+  "inflation_rate": 0.025,
+  "sources": [
+    {
+      "name": "social_pension_assumption",
+      "category": "statutory_pension",
+      "certainty": "illustrative_input",
+      "annual_amount_today": 60000,
+      "start_age": 60,
+      "end_age": 85,
+      "growth_rate": 0.0
+    },
+    {
+      "name": "part_time_income",
+      "category": "employment",
+      "certainty": "non_guaranteed",
+      "annual_amount_today": 30000,
+      "start_age": 60,
+      "end_age": 75,
+      "growth_rate": 0.01
+    }
+  ],
+  "assets": [
+    {
+      "name": "savings",
+      "balance_today": 500000,
+      "annual_return": 0.02,
+      "tax_rate": 0.0
+    }
+  ],
+  "withdrawal_order": ["savings"],
+  "assumptions": {
+    "spending_includes_healthcare": false,
+    "bequest_target": 0
+  }
+}

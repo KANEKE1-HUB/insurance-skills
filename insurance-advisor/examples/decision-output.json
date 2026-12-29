@@ -1,0 +1,82 @@
+{
+  "as_of": "2026-11-10",
+  "criteria": [
+    {
+      "direction": "lower_is_better",
+      "id": "cost",
+      "label": "启动成本",
+      "verifiable_metric": "前 4 周实际支出（CNY）",
+      "weight": 0.3
+    },
+    {
+      "direction": "higher_is_better",
+      "id": "learning",
+      "label": "学习速度",
+      "verifiable_metric": "2 周内完成的合格澄清访谈数",
+      "weight": 0.5
+    },
+    {
+      "direction": "lower_is_better",
+      "id": "risk",
+      "label": "交付与合规返工",
+      "verifiable_metric": "需人工返工的事项数",
+      "weight": 0.2
+    }
+  ],
+  "decision": "在有限人力下选择客户服务试点方案（虚构）",
+  "decision_note": "This weighted matrix organises explicit judgments. It is not a recommendation, forecast, suitability decision, or substitute for accountable human judgment.",
+  "fragile": false,
+  "limits": [
+    "Scores and weights are subjective inputs; the model does not validate them.",
+    "Hard constraints must be checked against real evidence, not assumed.",
+    "Do not use protected traits, fortune-telling, or unverifiable predictions as criteria."
+  ],
+  "non_quantified": [
+    "团队学习意愿",
+    "客户隐私审查时间"
+  ],
+  "options": [
+    {
+      "constraint_violations": [],
+      "equal_weight_score": 0.6667,
+      "feasible": true,
+      "id": "pilot_a",
+      "label": "小范围试点",
+      "normalized_scores": {
+        "cost": 1.0,
+        "learning": 0.0,
+        "risk": 1.0
+      },
+      "notes": "",
+      "rank": 1,
+      "weighted_score": 0.5
+    },
+    {
+      "constraint_violations": [
+        "超过现有交付人力"
+      ],
+      "equal_weight_score": 0.3333,
+      "feasible": false,
+      "id": "pilot_b",
+      "label": "直接扩张",
+      "normalized_scores": {
+        "cost": 0.0,
+        "learning": 1.0,
+        "risk": 0.0
+      },
+      "notes": "",
+      "rank": 2,
+      "weighted_score": 0.5
+    }
+  ],
+  "ranking": [
+    "pilot_a",
+    "pilot_b"
+  ],
+  "schema_version": "1.0.0",
+  "warnings": [
+    "Weights were not confirmed by the decision-maker. Treat the ranking as a draft and run a sensitivity discussion.",
+    "Hard constraint violations: pilot_b. Do not select these without an explicit exception."
+  ],
+  "weights_confirmed": false
+}

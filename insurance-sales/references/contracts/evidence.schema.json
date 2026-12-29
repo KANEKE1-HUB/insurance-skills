@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Insurance Agent Skills Evidence Record",
+  "description": "A provenance record for one claim. Separates verified facts, client statements, advisor inferences, assumptions, and unknowns.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evidence_id",
+    "claim",
+    "claim_type",
+    "source_type",
+    "source_ref",
+    "as_of",
+    "verified",
+    "confidence"
+  ],
+  "properties": {
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^EV-[A-Z0-9][A-Z0-9_-]{2,63}$",
+      "description": "Stable reference used by other records. Never encode client identity."
+    },
+    "claim": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "A short, testable statement. Do not include names or contact data."
+    },
+    "claim_type": {
+      "type": "string",
+      "enum": [
+        "verified_fact",
+        "client_statement",
+        "advisor_inference",
+        "assumption",
+        "unknown"
+      ]
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "client_input",
+        "policy_document",
+        "official_source",
+        "product_brochure",
+        "verified_knowledge_base",
+        "calculation",
+        "model_inference",
+        "none"
+      ]
+    },
+    "source_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "description": "Document ID, page/section, URL, message ID, or calculation ID. Never store credentials or private URLs."
+    },
+    "source_version": {
+      "type": ["string", "null"],
+      "maxLength": 120
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the source was effective or reviewed."
+    },
+    "verified": {
+      "type": "boolean",
+      "description": "True only when the source was actually checked. A model inference is never verified."
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["high", "medium", "low"]
+    },
+    "jurisdiction": {
+      "type": "string",
+      "enum": ["CN_MAINLAND", "HK", "GENERAL", "UNKNOWN"]
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Limitations, contradictions, or human-review conditions."
+    }
+  }
+}

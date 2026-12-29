@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Insurance Agent Skills Task Result",
+  "description": "Structured result envelope shared by all three skills. Separates facts, inferences, assumptions, risks, and actions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "case_id",
+    "skill",
+    "status",
+    "jurisdiction",
+    "summary",
+    "facts",
+    "inferences",
+    "missing_inputs",
+    "assumptions",
+    "risks",
+    "recommended_actions",
+    "quality_checks",
+    "human_review_required",
+    "generated_at"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^TASK-[A-Z0-9][A-Z0-9_-]{2,63}$"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^CASE-[A-Z0-9][A-Z0-9_-]{2,63}$"
+    },
+    "skill": {
+      "type": "string",
+      "enum": [
+        "insurance-growth",
+        "insurance-sales",
+        "insurance-advisor"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "needs_input",
+        "needs_review",
+        "refused",
+        "failed"
+      ]
+    },
+    "jurisdiction": {
+      "type": "string",
+      "enum": [
+        "CN_MAINLAND",
+        "HK",
+        "GENERAL",
+        "UNKNOWN"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3000
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim",
+          "evidence_ref",
+          "confidence"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "evidence_ref": {
+            "type": "string",
+            "pattern": "^EV-[A-Z0-9][A-Z0-9_-]{2,63}$"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        }
+      }
+    },
+    "inferences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim",
+          "basis",
+          "confidence",
+          "verification_question"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "basis": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "verification_question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        }
+      }
+    },
+    "missing_inputs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 300
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 500
+      }
+    },
+    "risks": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 500
+      }
+    },
+    "recommended_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action",
+          "owner",
+          "priority"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "owner": {
+            "type": "string",
+            "enum": [
+              "advisor",
+              "client",
+              "human_reviewer",
+              "insurer",
+              "other"
+            ]
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "now",
+              "next",
+              "later"
+            ]
+          }
+        }
+      }
+    },
+    "quality_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "check",
+          "status"
+        ],
+        "properties": {
+          "check": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "warn",
+              "fail",
+              "not_applicable"
+            ]
+          },
+          "details": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      }
+    },
+    "handoff_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^HO-[A-Z0-9][A-Z0-9_-]{2,63}$"
+    },
+    "compliance_flags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "human_review_required",
+          "no_product_recommendation",
+          "no_claim_outcome_prediction",
+          "jurisdiction_generic",
+          "consent_limited",
+          "sensitive_data_removed",
+          "calculation_assumptions",
+          "product_terms_unverified",
+          "missing_source",
+          "contradictory_data",
+          "stop_requested"
+        ]
+      }
+    },
+    "human_review_required": {
+      "type": "boolean"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

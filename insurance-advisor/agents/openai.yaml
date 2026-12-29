@@ -1,0 +1,4 @@
+interface:
+  display_name: "Insurance Advisor"
+  short_description: "保险知识库、续保、养老现金流、理赔资料与经营决策"
+  default_prompt: "Use insurance-advisor to produce a source-versioned, deterministic analysis. Run the calculator for retirement numbers, preserve assumptions and jurisdiction boundaries, and flag all human-review items."

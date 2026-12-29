@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Insurance Agent Skills Client Context",
+  "description": "Pseudonymous, minimum-necessary client context. Uses bands and references rather than identity or medical records.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "jurisdiction",
+    "profile",
+    "goals",
+    "existing_coverage",
+    "decision_roles",
+    "constraints",
+    "communication",
+    "evidence_refs",
+    "unknown_fields",
+    "consent_status",
+    "last_updated"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "pattern": "^CASE-[A-Z0-9][A-Z0-9_-]{2,63}$"
+    },
+    "jurisdiction": {
+      "type": "string",
+      "enum": ["CN_MAINLAND", "HK", "GENERAL", "UNKNOWN"]
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["age_band", "dependents_band", "employment_type", "decision_stage"],
+      "properties": {
+        "age_band": {
+          "type": "string",
+          "enum": ["18-29", "30-39", "40-49", "50-59", "60-69", "70+", "unknown"]
+        },
+        "dependents_band": {
+          "type": "string",
+          "enum": ["0", "1", "2", "3+", "unknown"]
+        },
+        "employment_type": {
+          "type": "string",
+          "enum": ["employed", "self_employed", "contract", "retired", "student", "unemployed", "other", "unknown"]
+        },
+        "decision_stage": {
+          "type": "string",
+          "enum": ["exploring", "needs_analysis", "comparing", "deciding", "post_purchase", "service", "unknown"]
+        }
+      }
+    },
+    "goals": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["goal_id", "description", "horizon", "priority", "status"],
+        "properties": {
+          "goal_id": {"type": "string", "pattern": "^GOAL-[A-Z0-9_-]{2,63}$"},
+          "description": {"type": "string", "maxLength": 500},
+          "horizon": {"type": "string", "enum": ["short", "medium", "long", "unknown"]},
+          "priority": {"type": "string", "enum": ["high", "medium", "low", "unknown"]},
+          "status": {"type": "string", "enum": ["stated", "confirmed", "inferred", "unknown"]}
+        }
+      }
+    },
+    "existing_coverage": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["coverage_type", "jurisdiction", "status", "evidence_ref"],
+        "properties": {
+          "coverage_type": {
+            "type": "string",
+            "enum": ["life", "critical_illness", "medical", "accident", "disability", "annuity", "retirement", "property", "liability", "other", "unknown"]
+          },
+          "jurisdiction": {"type": "string", "enum": ["CN_MAINLAND", "HK", "GENERAL", "UNKNOWN"]},
+          "status": {"type": "string", "enum": ["claimed", "document_seen", "verified", "unknown"]},
+          "evidence_ref": {"type": "string", "pattern": "^EV-[A-Z0-9][A-Z0-9_-]{2,63}$"}
+        }
+      }
+    },
+    "budget_band": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["currency", "annual_band", "source"],
+      "properties": {
+        "currency": {"type": "string", "enum": ["CNY", "HKD", "USD", "EUR", "OTHER", "UNSPECIFIED"]},
+        "annual_band": {"type": "string", "enum": ["under_5k", "5k_15k", "15k_30k", "30k_60k", "60k_plus", "unknown"]},
+        "source": {"type": "string", "enum": ["client_stated", "advisor_estimated", "not_discussed"]}
+      }
+    },
+    "decision_roles": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "involvement"],
+        "properties": {
+          "role": {"type": "string", "enum": ["self", "partner", "parent", "adult_child", "employer", "advisor", "other", "unknown"]},
+          "involvement": {"type": "string", "enum": ["decides", "influences", "needs_to_agree", "information_only", "unknown"]}
+        }
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "description", "confirmed"],
+        "properties": {
+          "type": {"type": "string", "enum": ["budget", "health", "age", "jurisdiction", "time", "family", "existing_contract", "other", "unknown"]},
+          "description": {"type": "string", "maxLength": 500},
+          "confirmed": {"type": "boolean"}
+        }
+      }
+    },
+    "communication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preferred_mode", "language", "accessibility_needs"],
+      "properties": {
+        "preferred_mode": {"type": "string", "enum": ["text", "call", "in_person", "email", "unknown"]},
+        "language": {"type": "string", "maxLength": 40},
+        "accessibility_needs": {"type": "array", "maxItems": 10, "items": {"type": "string", "maxLength": 120}}
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^EV-[A-Z0-9][A-Z0-9_-]{2,63}$"}
+    },
+    "unknown_fields": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "maxLength": 200}
+    },
+    "consent_status": {
+      "type": "string",
+      "enum": ["explicit", "inferred_limited", "not_provided", "withdrawn"]
+    },
+    "last_updated": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

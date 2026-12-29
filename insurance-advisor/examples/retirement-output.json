@@ -1,0 +1,2607 @@
+{
+  "as_of": "2026-11-10",
+  "case_id": "CASE-RET-DEMO",
+  "currency": "CNY",
+  "formulas": [
+    {
+      "expression": "annual_spending_today * (1 + inflation)^(age - current_age) * spending_multiplier",
+      "name": "spending_nominal"
+    },
+    {
+      "expression": "annual_amount_today * (1 + growth_rate)^(age - current_age)",
+      "name": "source_income_nominal"
+    },
+    {
+      "expression": "max(0, spending_nominal - source_income_nominal)",
+      "name": "annual_gap"
+    },
+    {
+      "expression": "balance_after_flows * (1 + annual_return * (1 - tax_rate))",
+      "name": "asset_growth"
+    },
+    {
+      "expression": "(lifetime_spending - lifetime_shortfall) / lifetime_spending",
+      "name": "funded_ratio"
+    }
+  ],
+  "inputs": {
+    "annual_spending_today": 120000,
+    "as_of": "2026-11-10",
+    "assets": [
+      {
+        "annual_return": 0.02,
+        "balance_today": 500000,
+        "name": "savings",
+        "tax_rate": 0.0
+      }
+    ],
+    "assumptions": {
+      "bequest_target": 0,
+      "spending_includes_healthcare": false
+    },
+    "case_id": "CASE-RET-DEMO",
+    "currency": "CNY",
+    "current_age": 45,
+    "inflation_rate": 0.025,
+    "jurisdiction": "CN_MAINLAND",
+    "planning_end_age": 85,
+    "retirement_age": 60,
+    "sources": [
+      {
+        "annual_amount_today": 60000,
+        "category": "statutory_pension",
+        "certainty": "illustrative_input",
+        "end_age": 85,
+        "growth_rate": 0.0,
+        "name": "social_pension_assumption",
+        "start_age": 60
+      },
+      {
+        "annual_amount_today": 30000,
+        "category": "employment",
+        "certainty": "non_guaranteed",
+        "end_age": 75,
+        "growth_rate": 0.01,
+        "name": "part_time_income",
+        "start_age": 60
+      }
+    ],
+    "withdrawal_order": [
+      "savings"
+    ]
+  },
+  "jurisdiction": "CN_MAINLAND",
+  "limits": [
+    "This is a scenario model, not an insurer quote, statutory pension determination, investment forecast, or tax calculation.",
+    "All source amounts and returns are inputs. Verify them against official or contractual documents before use.",
+    "The model does not recommend products or make suitability decisions."
+  ],
+  "model": "retirement-cashflow/1.0.0",
+  "model_conventions": [
+    "Annual, nominal amounts; the planning horizon includes planning_end_age.",
+    "Retirement spending starts at retirement_age. Spending at age a = annual_spending_today * (1 + inflation)^(a - current_age) * spending_multiplier.",
+    "Each source amount at age a = annual_amount_today * (1 + source_growth_rate)^(a - current_age), counted only while start_age <= a <= end_age.",
+    "Cashflows and withdrawals occur at the start of each year; remaining assets then grow at net_return = annual_return * (1 - tax_rate).",
+    "Assets are withdrawn in the stated order. If they are insufficient, the unmet amount is a shortfall and is never financed by an implicit loan.",
+    "A cash surplus is added to the first asset in withdrawal_order before growth.",
+    "No product fees, surrender penalties, income tax, healthcare shocks, bequest targets, or jurisdiction-specific pension formulas are modelled."
+  ],
+  "scenario_definitions": {
+    "base": {
+      "end_age_delta": 0.0,
+      "inflation_delta": 0.0,
+      "return_delta": 0.0,
+      "spending_multiplier": 1.0
+    },
+    "conservative": {
+      "end_age_delta": 0.0,
+      "inflation_delta": 0.01,
+      "return_delta": -0.01,
+      "spending_multiplier": 1.1
+    },
+    "stress": {
+      "end_age_delta": 5.0,
+      "inflation_delta": 0.02,
+      "return_delta": -0.02,
+      "spending_multiplier": 1.2
+    }
+  },
+  "scenarios": {
+    "base": {
+      "modifiers": {
+        "end_age_delta": 0.0,
+        "inflation_delta": 0.0,
+        "return_delta": 0.0,
+        "spending_multiplier": 1.0
+      },
+      "name": "base",
+      "summary": {
+        "asset_ending_balances": {
+          "savings": 0.0
+        },
+        "currency": "CNY",
+        "depletion_age": 67,
+        "end_age": 85,
+        "end_age_delta": 0,
+        "first_gap_age": 60,
+        "funded_ratio": 0.4607,
+        "inflation_rate": 0.025,
+        "last_gap_age": 85,
+        "lifetime_asset_withdrawals": 722212.13,
+        "lifetime_gap_before_assets": 4097607.54,
+        "lifetime_income": 2161075.35,
+        "lifetime_shortfall": 3375395.41,
+        "lifetime_spending": 6258682.89,
+        "lifetime_surplus": 0.0,
+        "max_annual_gap": 262207.66,
+        "retirement_age": 60,
+        "retirement_years": 26,
+        "return_delta": 0.0,
+        "scenario": "base",
+        "spending_multiplier": 1.0,
+        "start_age": 45,
+        "terminal_assets": 0.0,
+        "uncovered_years": 19,
+        "years_modelled": 41
+      },
+      "yearly": [
+        {
+          "age": 45,
+          "assets_end": 510000.0,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 46,
+          "assets_end": 520200.0,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 47,
+          "assets_end": 530604.0,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 48,
+          "assets_end": 541216.08,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 49,
+          "assets_end": 552040.4,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 50,
+          "assets_end": 563081.21,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 51,
+          "assets_end": 574342.83,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 52,
+          "assets_end": 585829.69,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 53,
+          "assets_end": 597546.28,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 54,
+          "assets_end": 609497.21,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 55,
+          "assets_end": 621687.15,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 56,
+          "assets_end": 634120.9,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 57,
+          "assets_end": 646803.32,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 58,
+          "assets_end": 659739.38,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 59,
+          "assets_end": 672934.17,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 60,
+          "assets_end": 605846.81,
+          "gap_nominal": 78966.71,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 34829.07,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 94829.07,
+          "is_retirement": true,
+          "shortfall": 0.0,
+          "spending_nominal": 173795.78,
+          "surplus": 0.0,
+          "withdrawals": 78966.71
+        },
+        {
+          "age": 61,
+          "assets_end": 533341.16,
+          "gap_nominal": 82963.32,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 35177.36,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 95177.36,
+          "is_retirement": true,
+          "shortfall": 0.0,
+          "spending_nominal": 178140.67,
+          "surplus": 0.0,
+          "withdrawals": 82963.32
+        },
+        {
+          "age": 62,
+          "assets_end": 455201.63,
+          "gap_nominal": 87065.06,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 35529.13,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 95529.13,
+          "is_retirement": true,
+          "shortfall": 0.0,
+          "spending_nominal": 182594.19,
+          "surplus": 0.0,
+          "withdrawals": 87065.06
+        },
+        {
+          "age": 63,
+          "assets_end": 371205.54,
+          "gap_nominal": 91274.62,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 35884.42,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 95884.42,
+          "is_retirement": true,
+          "shortfall": 0.0,
+          "spending_nominal": 187159.05,
+          "surplus": 0.0,
+          "withdrawals": 91274.62
+        },
+        {
+          "age": 64,
+          "assets_end": 281123.01,
+          "gap_nominal": 95594.75,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 36243.27,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 96243.27,
+          "is_retirement": true,
+          "shortfall": 0.0,
+          "spending_nominal": 191838.02,
+          "surplus": 0.0,
+          "withdrawals": 95594.75
+        },
+        {
+          "age": 65,
+          "assets_end": 184716.63,
+          "gap_nominal": 100028.27,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 36605.7,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 96605.7,
+          "is_retirement": true,
+          "shortfall": 0.0,
+          "spending_nominal": 196633.97,
+          "surplus": 0.0,
+          "withdrawals": 100028.27
+        },
+        {
+          "age": 66,
+          "assets_end": 81741.34,
+          "gap_nominal": 104578.06,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 36971.76,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 96971.76,
+          "is_retirement": true,
+          "shortfall": 0.0,
+          "spending_nominal": 201549.82,
+          "surplus": 0.0,
+          "withdrawals": 104578.06
+        },
+        {
+          "age": 67,
+          "assets_end": 0.0,
+          "gap_nominal": 109247.09,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 37341.48,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 97341.48,
+          "is_retirement": true,
+          "shortfall": 27505.76,
+          "spending_nominal": 206588.57,
+          "surplus": 0.0,
+          "withdrawals": 81741.34
+        },
+        {
+          "age": 68,
+          "assets_end": 0.0,
+          "gap_nominal": 114038.39,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 37714.89,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 97714.89,
+          "is_retirement": true,
+          "shortfall": 114038.39,
+          "spending_nominal": 211753.28,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 69,
+          "assets_end": 0.0,
+          "gap_nominal": 118955.07,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 38092.04,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 98092.04,
+          "is_retirement": true,
+          "shortfall": 118955.07,
+          "spending_nominal": 217047.11,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 70,
+          "assets_end": 0.0,
+          "gap_nominal": 124000.33,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 38472.96,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 98472.96,
+          "is_retirement": true,
+          "shortfall": 124000.33,
+          "spending_nominal": 222473.29,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 71,
+          "assets_end": 0.0,
+          "gap_nominal": 129177.43,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 38857.69,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 98857.69,
+          "is_retirement": true,
+          "shortfall": 129177.43,
+          "spending_nominal": 228035.12,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 72,
+          "assets_end": 0.0,
+          "gap_nominal": 134489.74,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 39246.27,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 99246.27,
+          "is_retirement": true,
+          "shortfall": 134489.74,
+          "spending_nominal": 233736.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 73,
+          "assets_end": 0.0,
+          "gap_nominal": 139940.67,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 39638.73,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 99638.73,
+          "is_retirement": true,
+          "shortfall": 139940.67,
+          "spending_nominal": 239579.4,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 74,
+          "assets_end": 0.0,
+          "gap_nominal": 145533.77,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 40035.12,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 100035.12,
+          "is_retirement": true,
+          "shortfall": 145533.77,
+          "spending_nominal": 245568.89,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 75,
+          "assets_end": 0.0,
+          "gap_nominal": 151272.64,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 40435.47,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 100435.47,
+          "is_retirement": true,
+          "shortfall": 151272.64,
+          "spending_nominal": 251708.11,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 76,
+          "assets_end": 0.0,
+          "gap_nominal": 198000.81,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 198000.81,
+          "spending_nominal": 258000.81,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 77,
+          "assets_end": 0.0,
+          "gap_nominal": 204450.83,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 204450.83,
+          "spending_nominal": 264450.83,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 78,
+          "assets_end": 0.0,
+          "gap_nominal": 211062.1,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 211062.1,
+          "spending_nominal": 271062.1,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 79,
+          "assets_end": 0.0,
+          "gap_nominal": 217838.66,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 217838.66,
+          "spending_nominal": 277838.66,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 80,
+          "assets_end": 0.0,
+          "gap_nominal": 224784.62,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 224784.62,
+          "spending_nominal": 284784.62,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 81,
+          "assets_end": 0.0,
+          "gap_nominal": 231904.24,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 231904.24,
+          "spending_nominal": 291904.24,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 82,
+          "assets_end": 0.0,
+          "gap_nominal": 239201.84,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 239201.84,
+          "spending_nominal": 299201.84,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 83,
+          "assets_end": 0.0,
+          "gap_nominal": 246681.89,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 246681.89,
+          "spending_nominal": 306681.89,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 84,
+          "assets_end": 0.0,
+          "gap_nominal": 254348.94,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 254348.94,
+          "spending_nominal": 314348.94,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 85,
+          "assets_end": 0.0,
+          "gap_nominal": 262207.66,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 262207.66,
+          "spending_nominal": 322207.66,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        }
+      ]
+    },
+    "conservative": {
+      "modifiers": {
+        "end_age_delta": 0.0,
+        "inflation_delta": 0.01,
+        "return_delta": -0.01,
+        "spending_multiplier": 1.1
+      },
+      "name": "conservative",
+      "summary": {
+        "asset_ending_balances": {
+          "savings": 0.0
+        },
+        "currency": "CNY",
+        "depletion_age": 64,
+        "end_age": 85,
+        "end_age_delta": 0,
+        "first_gap_age": 60,
+        "funded_ratio": 0.3012,
+        "inflation_rate": 0.035,
+        "last_gap_age": 85,
+        "lifetime_asset_withdrawals": 590539.45,
+        "lifetime_gap_before_assets": 6975153.72,
+        "lifetime_income": 2161075.35,
+        "lifetime_shortfall": 6384614.27,
+        "lifetime_spending": 9136229.07,
+        "lifetime_surplus": 0.0,
+        "max_annual_gap": 462622.28,
+        "retirement_age": 60,
+        "retirement_years": 26,
+        "return_delta": -0.01,
+        "scenario": "conservative",
+        "spending_multiplier": 1.1,
+        "start_age": 45,
+        "terminal_assets": 0.0,
+        "uncovered_years": 22,
+        "years_modelled": 41
+      },
+      "yearly": [
+        {
+          "age": 45,
+          "assets_end": 505000.0,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 46,
+          "assets_end": 510050.0,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 47,
+          "assets_end": 515150.5,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 48,
+          "assets_end": 520302.01,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 49,
+          "assets_end": 525505.03,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 50,
+          "assets_end": 530760.08,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 51,
+          "assets_end": 536067.68,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 52,
+          "assets_end": 541428.35,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 53,
+          "assets_end": 546842.64,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 54,
+          "assets_end": 552311.06,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 55,
+          "assets_end": 557834.17,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 56,
+          "assets_end": 563412.52,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 57,
+          "assets_end": 569046.64,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 58,
+          "assets_end": 574737.11,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 59,
+          "assets_end": 580484.48,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 60,
+          "assets_end": 458709.18,
+          "gap_nominal": 126316.98,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 34829.07,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 94829.07,
+          "is_retirement": true,
+          "shortfall": 0.0,
+          "spending_nominal": 221146.05,
+          "surplus": 0.0,
+          "withdrawals": 126316.98
+        },
+        {
+          "age": 61,
+          "assets_end": 328250.38,
+          "gap_nominal": 133708.8,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 35177.36,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 95177.36,
+          "is_retirement": true,
+          "shortfall": 0.0,
+          "spending_nominal": 228886.16,
+          "surplus": 0.0,
+          "withdrawals": 133708.8
+        },
+        {
+          "age": 62,
+          "assets_end": 188751.17,
+          "gap_nominal": 141368.04,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 35529.13,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 95529.13,
+          "is_retirement": true,
+          "shortfall": 0.0,
+          "spending_nominal": 236897.17,
+          "surplus": 0.0,
+          "withdrawals": 141368.04
+        },
+        {
+          "age": 63,
+          "assets_end": 39841.49,
+          "gap_nominal": 149304.15,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 35884.42,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 95884.42,
+          "is_retirement": true,
+          "shortfall": 0.0,
+          "spending_nominal": 245188.57,
+          "surplus": 0.0,
+          "withdrawals": 149304.15
+        },
+        {
+          "age": 64,
+          "assets_end": 0.0,
+          "gap_nominal": 157526.91,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 36243.27,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 96243.27,
+          "is_retirement": true,
+          "shortfall": 117685.42,
+          "spending_nominal": 253770.17,
+          "surplus": 0.0,
+          "withdrawals": 39841.49
+        },
+        {
+          "age": 65,
+          "assets_end": 0.0,
+          "gap_nominal": 166046.43,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 36605.7,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 96605.7,
+          "is_retirement": true,
+          "shortfall": 166046.43,
+          "spending_nominal": 262652.13,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 66,
+          "assets_end": 0.0,
+          "gap_nominal": 174873.2,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 36971.76,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 96971.76,
+          "is_retirement": true,
+          "shortfall": 174873.2,
+          "spending_nominal": 271844.95,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 67,
+          "assets_end": 0.0,
+          "gap_nominal": 184018.05,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 37341.48,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 97341.48,
+          "is_retirement": true,
+          "shortfall": 184018.05,
+          "spending_nominal": 281359.53,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 68,
+          "assets_end": 0.0,
+          "gap_nominal": 193492.22,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 37714.89,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 97714.89,
+          "is_retirement": true,
+          "shortfall": 193492.22,
+          "spending_nominal": 291207.11,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 69,
+          "assets_end": 0.0,
+          "gap_nominal": 203307.32,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 38092.04,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 98092.04,
+          "is_retirement": true,
+          "shortfall": 203307.32,
+          "spending_nominal": 301399.36,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 70,
+          "assets_end": 0.0,
+          "gap_nominal": 213475.38,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 38472.96,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 98472.96,
+          "is_retirement": true,
+          "shortfall": 213475.38,
+          "spending_nominal": 311948.34,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 71,
+          "assets_end": 0.0,
+          "gap_nominal": 224008.84,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 38857.69,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 98857.69,
+          "is_retirement": true,
+          "shortfall": 224008.84,
+          "spending_nominal": 322866.53,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 72,
+          "assets_end": 0.0,
+          "gap_nominal": 234920.59,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 39246.27,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 99246.27,
+          "is_retirement": true,
+          "shortfall": 234920.59,
+          "spending_nominal": 334166.86,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 73,
+          "assets_end": 0.0,
+          "gap_nominal": 246223.97,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 39638.73,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 99638.73,
+          "is_retirement": true,
+          "shortfall": 246223.97,
+          "spending_nominal": 345862.7,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 74,
+          "assets_end": 0.0,
+          "gap_nominal": 257932.78,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 40035.12,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 100035.12,
+          "is_retirement": true,
+          "shortfall": 257932.78,
+          "spending_nominal": 357967.89,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 75,
+          "assets_end": 0.0,
+          "gap_nominal": 270061.3,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 40435.47,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 100435.47,
+          "is_retirement": true,
+          "shortfall": 270061.3,
+          "spending_nominal": 370496.77,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 76,
+          "assets_end": 0.0,
+          "gap_nominal": 323464.16,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 323464.16,
+          "spending_nominal": 383464.16,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 77,
+          "assets_end": 0.0,
+          "gap_nominal": 336885.4,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 336885.4,
+          "spending_nominal": 396885.4,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 78,
+          "assets_end": 0.0,
+          "gap_nominal": 350776.39,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 350776.39,
+          "spending_nominal": 410776.39,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 79,
+          "assets_end": 0.0,
+          "gap_nominal": 365153.56,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 365153.56,
+          "spending_nominal": 425153.56,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 80,
+          "assets_end": 0.0,
+          "gap_nominal": 380033.94,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 380033.94,
+          "spending_nominal": 440033.94,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 81,
+          "assets_end": 0.0,
+          "gap_nominal": 395435.13,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 395435.13,
+          "spending_nominal": 455435.13,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 82,
+          "assets_end": 0.0,
+          "gap_nominal": 411375.36,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 411375.36,
+          "spending_nominal": 471375.36,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 83,
+          "assets_end": 0.0,
+          "gap_nominal": 427873.49,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 427873.49,
+          "spending_nominal": 487873.49,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 84,
+          "assets_end": 0.0,
+          "gap_nominal": 444949.07,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 444949.07,
+          "spending_nominal": 504949.07,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 85,
+          "assets_end": 0.0,
+          "gap_nominal": 462622.28,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 462622.28,
+          "spending_nominal": 522622.28,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        }
+      ]
+    },
+    "stress": {
+      "modifiers": {
+        "end_age_delta": 5.0,
+        "inflation_delta": 0.02,
+        "return_delta": -0.02,
+        "spending_multiplier": 1.2
+      },
+      "name": "stress",
+      "summary": {
+        "asset_ending_balances": {
+          "savings": 0.0
+        },
+        "currency": "CNY",
+        "depletion_age": 62,
+        "end_age": 90,
+        "end_age_delta": 5,
+        "first_gap_age": 60,
+        "funded_ratio": 0.1475,
+        "inflation_rate": 0.045,
+        "last_gap_age": 90,
+        "lifetime_asset_withdrawals": 500000.0,
+        "lifetime_gap_before_assets": 15884163.58,
+        "lifetime_income": 2161075.35,
+        "lifetime_shortfall": 15384163.58,
+        "lifetime_spending": 18045238.93,
+        "lifetime_surplus": 0.0,
+        "max_annual_gap": 1043747.77,
+        "retirement_age": 60,
+        "retirement_years": 31,
+        "return_delta": -0.02,
+        "scenario": "stress",
+        "spending_multiplier": 1.2,
+        "start_age": 45,
+        "terminal_assets": 0.0,
+        "uncovered_years": 29,
+        "years_modelled": 46
+      },
+      "yearly": [
+        {
+          "age": 45,
+          "assets_end": 500000.0,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 46,
+          "assets_end": 500000.0,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 47,
+          "assets_end": 500000.0,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 48,
+          "assets_end": 500000.0,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 49,
+          "assets_end": 500000.0,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 50,
+          "assets_end": 500000.0,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 51,
+          "assets_end": 500000.0,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 52,
+          "assets_end": 500000.0,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 53,
+          "assets_end": 500000.0,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 54,
+          "assets_end": 500000.0,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 55,
+          "assets_end": 500000.0,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 56,
+          "assets_end": 500000.0,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 57,
+          "assets_end": 500000.0,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 58,
+          "assets_end": 500000.0,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 59,
+          "assets_end": 500000.0,
+          "gap_nominal": 0.0,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": false,
+          "shortfall": 0.0,
+          "spending_nominal": 0.0,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 60,
+          "assets_end": 316148.4,
+          "gap_nominal": 183851.6,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 34829.07,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 94829.07,
+          "is_retirement": true,
+          "shortfall": 0.0,
+          "spending_nominal": 278680.67,
+          "surplus": 0.0,
+          "withdrawals": 183851.6
+        },
+        {
+          "age": 61,
+          "assets_end": 120104.45,
+          "gap_nominal": 196043.94,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 35177.36,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 95177.36,
+          "is_retirement": true,
+          "shortfall": 0.0,
+          "spending_nominal": 291221.3,
+          "surplus": 0.0,
+          "withdrawals": 196043.94
+        },
+        {
+          "age": 62,
+          "assets_end": 0.0,
+          "gap_nominal": 208797.13,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 35529.13,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 95529.13,
+          "is_retirement": true,
+          "shortfall": 88692.67,
+          "spending_nominal": 304326.26,
+          "surplus": 0.0,
+          "withdrawals": 120104.45
+        },
+        {
+          "age": 63,
+          "assets_end": 0.0,
+          "gap_nominal": 222136.52,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 35884.42,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 95884.42,
+          "is_retirement": true,
+          "shortfall": 222136.52,
+          "spending_nominal": 318020.94,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 64,
+          "assets_end": 0.0,
+          "gap_nominal": 236088.62,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 36243.27,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 96243.27,
+          "is_retirement": true,
+          "shortfall": 236088.62,
+          "spending_nominal": 332331.88,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 65,
+          "assets_end": 0.0,
+          "gap_nominal": 250681.12,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 36605.7,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 96605.7,
+          "is_retirement": true,
+          "shortfall": 250681.12,
+          "spending_nominal": 347286.82,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 66,
+          "assets_end": 0.0,
+          "gap_nominal": 265942.97,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 36971.76,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 96971.76,
+          "is_retirement": true,
+          "shortfall": 265942.97,
+          "spending_nominal": 362914.73,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 67,
+          "assets_end": 0.0,
+          "gap_nominal": 281904.41,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 37341.48,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 97341.48,
+          "is_retirement": true,
+          "shortfall": 281904.41,
+          "spending_nominal": 379245.89,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 68,
+          "assets_end": 0.0,
+          "gap_nominal": 298597.06,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 37714.89,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 97714.89,
+          "is_retirement": true,
+          "shortfall": 298597.06,
+          "spending_nominal": 396311.95,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 69,
+          "assets_end": 0.0,
+          "gap_nominal": 316053.95,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 38092.04,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 98092.04,
+          "is_retirement": true,
+          "shortfall": 316053.95,
+          "spending_nominal": 414145.99,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 70,
+          "assets_end": 0.0,
+          "gap_nominal": 334309.6,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 38472.96,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 98472.96,
+          "is_retirement": true,
+          "shortfall": 334309.6,
+          "spending_nominal": 432782.56,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 71,
+          "assets_end": 0.0,
+          "gap_nominal": 353400.09,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 38857.69,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 98857.69,
+          "is_retirement": true,
+          "shortfall": 353400.09,
+          "spending_nominal": 452257.78,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 72,
+          "assets_end": 0.0,
+          "gap_nominal": 373363.11,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 39246.27,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 99246.27,
+          "is_retirement": true,
+          "shortfall": 373363.11,
+          "spending_nominal": 472609.38,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 73,
+          "assets_end": 0.0,
+          "gap_nominal": 394238.07,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 39638.73,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 99638.73,
+          "is_retirement": true,
+          "shortfall": 394238.07,
+          "spending_nominal": 493876.8,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 74,
+          "assets_end": 0.0,
+          "gap_nominal": 416066.14,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 40035.12,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 100035.12,
+          "is_retirement": true,
+          "shortfall": 416066.14,
+          "spending_nominal": 516101.25,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 75,
+          "assets_end": 0.0,
+          "gap_nominal": 438890.34,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            },
+            {
+              "amount": 40435.47,
+              "category": "employment",
+              "certainty": "non_guaranteed",
+              "name": "part_time_income"
+            }
+          ],
+          "income_nominal": 100435.47,
+          "is_retirement": true,
+          "shortfall": 438890.34,
+          "spending_nominal": 539325.81,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 76,
+          "assets_end": 0.0,
+          "gap_nominal": 503595.47,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 503595.47,
+          "spending_nominal": 563595.47,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 77,
+          "assets_end": 0.0,
+          "gap_nominal": 528957.27,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 528957.27,
+          "spending_nominal": 588957.27,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 78,
+          "assets_end": 0.0,
+          "gap_nominal": 555460.35,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 555460.35,
+          "spending_nominal": 615460.35,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 79,
+          "assets_end": 0.0,
+          "gap_nominal": 583156.06,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 583156.06,
+          "spending_nominal": 643156.06,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 80,
+          "assets_end": 0.0,
+          "gap_nominal": 612098.08,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 612098.08,
+          "spending_nominal": 672098.08,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 81,
+          "assets_end": 0.0,
+          "gap_nominal": 642342.5,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 642342.5,
+          "spending_nominal": 702342.5,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 82,
+          "assets_end": 0.0,
+          "gap_nominal": 673947.91,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 673947.91,
+          "spending_nominal": 733947.91,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 83,
+          "assets_end": 0.0,
+          "gap_nominal": 706975.57,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 706975.57,
+          "spending_nominal": 766975.57,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 84,
+          "assets_end": 0.0,
+          "gap_nominal": 741489.47,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 741489.47,
+          "spending_nominal": 801489.47,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 85,
+          "assets_end": 0.0,
+          "gap_nominal": 777556.49,
+          "income_by_source": [
+            {
+              "amount": 60000.0,
+              "category": "statutory_pension",
+              "certainty": "illustrative_input",
+              "name": "social_pension_assumption"
+            }
+          ],
+          "income_nominal": 60000.0,
+          "is_retirement": true,
+          "shortfall": 777556.49,
+          "spending_nominal": 837556.49,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 86,
+          "assets_end": 0.0,
+          "gap_nominal": 875246.54,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": true,
+          "shortfall": 875246.54,
+          "spending_nominal": 875246.54,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 87,
+          "assets_end": 0.0,
+          "gap_nominal": 914632.63,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": true,
+          "shortfall": 914632.63,
+          "spending_nominal": 914632.63,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 88,
+          "assets_end": 0.0,
+          "gap_nominal": 955791.1,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": true,
+          "shortfall": 955791.1,
+          "spending_nominal": 955791.1,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 89,
+          "assets_end": 0.0,
+          "gap_nominal": 998801.7,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": true,
+          "shortfall": 998801.7,
+          "spending_nominal": 998801.7,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        },
+        {
+          "age": 90,
+          "assets_end": 0.0,
+          "gap_nominal": 1043747.77,
+          "income_by_source": [],
+          "income_nominal": 0.0,
+          "is_retirement": true,
+          "shortfall": 1043747.77,
+          "spending_nominal": 1043747.77,
+          "surplus": 0.0,
+          "withdrawals": 0.0
+        }
+      ]
+    }
+  },
+  "schema_version": "1.0.0",
+  "warnings": [
+    "No statutory pension formula is applied. Input source amounts are assumptions, not a social-insurance determination.",
+    "Source 'social_pension_assumption' is illustrative_input; its amounts are not guaranteed.",
+    "Source 'part_time_income' is non_guaranteed; its amounts are not guaranteed."
+  ]
+}

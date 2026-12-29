@@ -1,0 +1,16 @@
+{
+  "profile_version": "1.0.0",
+  "display_name": "示例保险顾问工作室",
+  "service_description": "帮助家庭整理已有保障与责任顺序（虚构示例）",
+  "default_jurisdiction": "UNKNOWN",
+  "default_currency": "UNSPECIFIED",
+  "audience": "30-45 岁双职工家庭（虚构）",
+  "voice": {
+    "tone": ["清楚", "克制", "具体"],
+    "avoid": ["夸大", "恐吓", "虚假稀缺", "空泛专业宣言"]
+  },
+  "approved_proof_points": [],
+  "visual_assets_authorized": false,
+  "disclosure_mode": "standard",
+  "notes": "仅包含业务配置，不包含客户姓名、电话、证件、保单号或健康信息。"
+}

@@ -1,0 +1,250 @@
+{
+  "case_id": "CASE-S-COMPARE-001",
+  "comparable_fields": [
+    "币种",
+    "资料日期/版本",
+    "缴费期（年）",
+    "保障责任"
+  ],
+  "conclusion": "This output lists only supplied and missing comparison fields. It cannot establish which plan is better, suitable, or cheaper on a like-for-like basis.",
+  "currency": "CNY",
+  "fields": [
+    {
+      "key": "product_jurisdiction",
+      "label": "产品经营地区",
+      "note": "No plan supplied this field.",
+      "present": {
+        "plan_a": false,
+        "plan_b": false
+      },
+      "status": "pending",
+      "values": {
+        "plan_a": null,
+        "plan_b": null
+      }
+    },
+    {
+      "key": "currency",
+      "label": "币种",
+      "note": "All supplied plans contain this field; verify source consistency.",
+      "present": {
+        "plan_a": true,
+        "plan_b": true
+      },
+      "status": "comparable",
+      "values": {
+        "plan_a": "CNY",
+        "plan_b": "CNY"
+      }
+    },
+    {
+      "key": "document_date",
+      "label": "资料日期/版本",
+      "note": "All supplied plans contain this field; verify source consistency.",
+      "present": {
+        "plan_a": true,
+        "plan_b": true
+      },
+      "status": "comparable",
+      "values": {
+        "plan_a": "2026-10-01",
+        "plan_b": "2026-10-05"
+      }
+    },
+    {
+      "key": "premium_term_years",
+      "label": "缴费期（年）",
+      "note": "All supplied plans contain this field; verify source consistency.",
+      "present": {
+        "plan_a": true,
+        "plan_b": true
+      },
+      "status": "comparable",
+      "values": {
+        "plan_a": 20,
+        "plan_b": 10
+      }
+    },
+    {
+      "key": "premium_amount",
+      "label": "保费金额（口径需注明）",
+      "note": "No plan supplied this field.",
+      "present": {
+        "plan_a": false,
+        "plan_b": false
+      },
+      "status": "pending",
+      "values": {
+        "plan_a": null,
+        "plan_b": null
+      }
+    },
+    {
+      "key": "coverage_term",
+      "label": "保障期间",
+      "note": "At least one plan is missing this field; do not infer it.",
+      "present": {
+        "plan_a": true,
+        "plan_b": false
+      },
+      "status": "pending",
+      "values": {
+        "plan_a": "至 80 岁",
+        "plan_b": null
+      }
+    },
+    {
+      "key": "benefits",
+      "label": "保障责任",
+      "note": "All supplied plans contain this field; verify source consistency.",
+      "present": {
+        "plan_a": true,
+        "plan_b": true
+      },
+      "status": "comparable",
+      "values": {
+        "plan_a": [
+          {
+            "basis": "summary_only",
+            "description": "计划书摘要列出，定义待核对",
+            "name": "身故责任"
+          }
+        ],
+        "plan_b": [
+          {
+            "basis": "summary_only",
+            "description": "计划书摘要列出，保额定义待核对",
+            "name": "身故责任"
+          }
+        ]
+      }
+    },
+    {
+      "key": "exclusions",
+      "label": "除外责任",
+      "note": "No plan supplied this field.",
+      "present": {
+        "plan_a": false,
+        "plan_b": false
+      },
+      "status": "pending",
+      "values": {
+        "plan_a": null,
+        "plan_b": null
+      }
+    },
+    {
+      "key": "waiting_period",
+      "label": "等待期",
+      "note": "No plan supplied this field.",
+      "present": {
+        "plan_a": false,
+        "plan_b": false
+      },
+      "status": "pending",
+      "values": {
+        "plan_a": null,
+        "plan_b": null
+      }
+    },
+    {
+      "key": "cash_value",
+      "label": "现金价值/退保价值",
+      "note": "No plan supplied this field.",
+      "present": {
+        "plan_a": false,
+        "plan_b": false
+      },
+      "status": "pending",
+      "values": {
+        "plan_a": null,
+        "plan_b": null
+      }
+    },
+    {
+      "key": "guaranteed_benefits",
+      "label": "保证利益说明",
+      "note": "No plan supplied this field.",
+      "present": {
+        "plan_a": false,
+        "plan_b": false
+      },
+      "status": "pending",
+      "values": {
+        "plan_a": null,
+        "plan_b": null
+      }
+    },
+    {
+      "key": "non_guaranteed_benefits",
+      "label": "非保证利益说明",
+      "note": "No plan supplied this field.",
+      "present": {
+        "plan_a": false,
+        "plan_b": false
+      },
+      "status": "pending",
+      "values": {
+        "plan_a": null,
+        "plan_b": null
+      }
+    },
+    {
+      "key": "renewal_terms",
+      "label": "续保条件",
+      "note": "No plan supplied this field.",
+      "present": {
+        "plan_a": false,
+        "plan_b": false
+      },
+      "status": "pending",
+      "values": {
+        "plan_a": null,
+        "plan_b": null
+      }
+    }
+  ],
+  "jurisdiction": "UNKNOWN",
+  "limits": [
+    "Missing fields are not inferred from marketing summaries.",
+    "Presence of a field does not prove its accuracy; verify against the source document.",
+    "No underwriting, claims, suitability, or product recommendation is provided."
+  ],
+  "next_steps": [
+    "Obtain the complete current terms, including exclusions, waiting periods, cash value, and guaranteed/non-guaranteed illustrations.",
+    "Confirm the same jurisdiction, currency, coverage period, and premium basis before comparing.",
+    "Have a licensed professional review suitability and any regulated advice."
+  ],
+  "pending_fields": [
+    "产品经营地区",
+    "保费金额（口径需注明）",
+    "保障期间",
+    "除外责任",
+    "等待期",
+    "现金价值/退保价值",
+    "保证利益说明",
+    "非保证利益说明",
+    "续保条件"
+  ],
+  "plans": [
+    {
+      "document_refs": [
+        "DEMO-PLAN-A-2026-10",
+        "DEMO-PLAN-A-SUMMARY"
+      ],
+      "id": "plan_a",
+      "label": "方案 A（虚构）"
+    },
+    {
+      "document_refs": [
+        "DEMO-PLAN-B-2026-10"
+      ],
+      "id": "plan_b",
+      "label": "方案 B（虚构）"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "warnings": [
+    "Comparison jurisdiction is UNKNOWN; no local regulatory, tax, or product rules are applied."
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "archive_root": "insurance-advisor",
+  "built_at": "2026-11-10T11:15:07+00:00",
+  "entrypoint": "SKILL.md",
+  "files": {
+    "LICENSE": {
+      "bytes": 1092,
+      "sha256": "2d2a84e2dea381b56348c393ccd952c9426ca7c0d9583230a63816cf816f93d0"
+    },
+    "README.md": {
+      "bytes": 1073,
+      "sha256": "ea0f6f0155210463e1d4bf6e6aafb3c363989a0930b9ef6fb428df8883c70dc4"
+    },
+    "SKILL.md": {
+      "bytes": 18454,
+      "sha256": "384ed1c62b134c2c207d69a7c6ea597d4cfa316ac2a25ee573fdc94d251414f2"
+    },
+    "agents/openai.yaml": {
+      "bytes": 366,
+      "sha256": "05b6098b8b4ce524a72f9d2b717e703614610a08f97cd4435f015eef28379ee9"
+    },
+    "examples/decision-matrix.json": {
+      "bytes": 1156,
+      "sha256": "7103ac631548059c2541bceaf4eaafa21b6ecb82cdb31201202194d82746d1ef"
+    },
+    "examples/decision-output.json": {
+      "bytes": 2316,
+      "sha256": "582e90426ffffa165d77b1cde7485d6bf05305eb0e84b4132f77f4639d2c3636"
+    },
+    "examples/decision-output.md": {
+      "bytes": 1391,
+      "sha256": "ca50fc28b216d2b4109c9eb0a4788dd1135f603d355acbf72b2378de0af52b50"
+    },
+    "examples/knowledge-audit-output.json": {
+      "bytes": 1452,
+      "sha256": "98ff0847770aeefab488c4fb41b99585ebcce750b8f40a53b0b3c67fb0ed5b34"
+    },
+    "examples/knowledge-audit-output.md": {
+      "bytes": 718,
+      "sha256": "728479c0753f147318c6f8c9d2cc327fc35447115fe00874d671288923e4e198"
+    },
+    "examples/knowledge-base.json": {
+      "bytes": 1921,
+      "sha256": "e1ed7d0f270351e88013d51d635c59c7cef7f364cd65074f22ca2ca5126c0c8c"
+    },
+    "examples/renewal-input.json": {
+      "bytes": 504,
+      "sha256": "7a6d3b2fb763eee756dd777b964b8f8b83dea50d67934e32391402137e0262c7"
+    },
+    "examples/renewal-output.json": {
+      "bytes": 3391,
+      "sha256": "7e9264b619d35819cbf4f2761f2d1b55d5d5e279afa14e2cc6940e0910ca2a03"
+    },
+    "examples/renewal-output.md": {
+      "bytes": 2018,
+      "sha256": "0095012827e9678300863aab7c4bc47cd28c5044c62cc4508cd5c2204aab85aa"
+    },
+    "examples/retirement-input.json": {
+      "bytes": 991,
+      "sha256": "9ea82cda161cb375f402c5d46d24cd93e8e213a2e109b3af5d231a438389d718"
+    },
+    "examples/retirement-output.json": {
+      "bytes": 76531,
+      "sha256": "f0cc64446da54423d5e0bd3e2b02a77d528d32e02e2291a568e7d937041d3ea8"
+    },
+    "examples/retirement-output.md": {
+      "bytes": 7537,
+      "sha256": "54db43f4753d8c1444dbf4a4196b06a03e62e2399edff0c750c7f92a44a015c9"
+    },
+    "references/brand-profile.example.json": {
+      "bytes": 645,
+      "sha256": "f4e01a5a39701b48638e09501e9d75e2a65c6e5d0350b6705f1cbb13e64294c0"
+    },
+    "references/claims-preparation.md": {
+      "bytes": 4128,
+      "sha256": "ecc440feb75709fe6d8a5b999553ff85a43b1e9471d81a31d1072e74ce09b17d"
+    },
+    "references/compliance/disclosures.md": {
+      "bytes": 2726,
+      "sha256": "73428ea2f434836f4ed884b5e43770162606041cc191c8a8b3e6c32d9f6cc78c"
+    },
+    "references/compliance/regions.json": {
+      "bytes": 4580,
+      "sha256": "71c4e2ccbec4a5d1f43e119826d141f9de7b1d017962de6be6a799c5646ec4ff"
+    },
+    "references/compliance/rules.md": {
+      "bytes": 4957,
+      "sha256": "ce919ecb4cd73697b63d423b7a33e3424e5238c26d3aa96cf06b1c2e480aed81"
+    },
+    "references/contracts/client-context.schema.json": {
+      "bytes": 5596,
+      "sha256": "d100f983ae4bf4ca852b77f369c9eeb0eebcb238aef8cdc96f3e9e3271b1bc90"
+    },
+    "references/contracts/evidence.schema.json": {
+      "bytes": 2309,
+      "sha256": "d62b312474eb6fdac79cb6ac4ea380f029723f5296b54bfd86df455f5982d822"
+    },
+    "references/contracts/handoff.schema.json": {
+      "bytes": 3439,
+      "sha256": "639a641491494cd2956d048d77ce724d81ab58f11629e2425d6d974955176c82"
+    },
+    "references/contracts/lead.schema.json": {
+      "bytes": 3224,
+      "sha256": "61b2c72ec697092f0dc6651093e9e4f262170d5f01da94ea49cbecedbb95a22a"
+    },
+    "references/contracts/task-result.schema.json": {
+      "bytes": 5635,
+      "sha256": "be4f556c519486b348e001a5143611c33fc1f6de1079771dbcde9ed9022ca500"
+    },
+    "references/knowledge-base.md": {
+      "bytes": 4732,
+      "sha256": "4ee702fa850519728be9f58de3924250c68cbe1615a8093a74b48431331cfe6a"
+    },
+    "references/output-templates.md": {
+      "bytes": 5360,
+      "sha256": "1c420dce49afdea9548ce00baadc84f51b9cd489ce780821b6f5a4bc9156367b"
+    },
+    "references/policy-service-and-renewal.md": {
+      "bytes": 3663,
+      "sha256": "272e7d17f09481ec430a06f84822ee55b9d782574f9c28a819977323551bf3e9"
+    },
+    "references/reports-and-decisions.md": {
+      "bytes": 3917,
+      "sha256": "e520f37df7775bf1defef7519879ff9ffccc2efc6ed849dd3ca97ee547fb6e57"
+    },
+    "references/retirement-planning.md": {
+      "bytes": 7400,
+      "sha256": "467b378c462fe9053904d35005d592068cea129dd8f844b00018941ff8ef171c"
+    },
+    "references/routing.md": {
+      "bytes": 4779,
+      "sha256": "bd006cd9c663997f208f52f82818e7994b3a6892c9df39252259b2bd612885a8"
+    },
+    "scripts/_lib/insurance_skills/__init__.py": {
+      "bytes": 89,
+      "sha256": "da5cb0aa46c74702ee9587cc84da8c48338d38104f5a8164f4268fd619738775"
+    },
+    "scripts/_lib/insurance_skills/evidence.py": {
+      "bytes": 2830,
+      "sha256": "126ed9da6838851403438668a2cb9461f0d65ffcd01c700913e83a650c0c37fa"
+    },
+    "scripts/_lib/insurance_skills/handoff.py": {
+      "bytes": 10697,
+      "sha256": "f948f06120fe7f3aaea208ade4a0d3deff1d2ca4355bdd04fa4358d3c441c5a1"
+    },
+    "scripts/_lib/insurance_skills/privacy.py": {
+      "bytes": 5394,
+      "sha256": "4f89ef90bb0f637131214041d4ce6caf3d0ca27402350f618d02846a54045857"
+    },
+    "scripts/_lib/insurance_skills/task_result.py": {
+      "bytes": 2098,
+      "sha256": "0d40435613e044ee12edaa607073ce20f186e861968a77166a4654ba89cdc752"
+    },
+    "scripts/decision_matrix.py": {
+      "bytes": 12093,
+      "sha256": "533354fa1236db4d44b75d7ed8a95429f2e6e607a8cf73e91090906daf08dc88"
+    },
+    "scripts/knowledge_audit.py": {
+      "bytes": 12476,
+      "sha256": "a4a8af379c3e3ca803571da8c7903acd8d535d33d4a5d7e65daa0ffee0e7ca1a"
+    },
+    "scripts/renewal_checklist.py": {
+      "bytes": 12017,
+      "sha256": "0f77250a8b9eb88396b28179394a5b468737c88bc7bc83b983f94a230b8512eb"
+    },
+    "scripts/retirement_cashflow.py": {
+      "bytes": 27004,
+      "sha256": "3bec49a4fc1e529a627f2dbd6cd8ce1b6ea1ca4e79c9322781b71904cfd173c4"
+    }
+  },
+  "formats": {
+    "html": "optional",
+    "json": true,
+    "markdown": true,
+    "pdf": false,
+    "pptx": false
+  },
+  "license": "MIT",
+  "name": "insurance-advisor",
+  "package_schema_version": "1.0.0",
+  "python_requires": ">=3.11",
+  "runtime_dependencies": [],
+  "shared_assets_bundled": true,
+  "version": "1.0.0"
+}

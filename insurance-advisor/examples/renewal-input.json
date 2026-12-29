@@ -1,0 +1,18 @@
+{
+  "case_id": "CASE-RENEW-DEMO",
+  "jurisdiction": "GENERAL",
+  "as_of": "2026-11-10",
+  "currency": "CNY",
+  "policy_label": "DEMO-MED-001",
+  "policy_type": "medical",
+  "renewal_date": "2026-12-15",
+  "payment_date": "2026-12-10",
+  "notice_lead_days": 30,
+  "grace_period_days": 30,
+  "renewal_terms_provided": false,
+  "premium_change_notice": false,
+  "contact_consent": "explicit",
+  "channel": "text",
+  "documents_verified": [],
+  "unknowns": ["续保条款", "本期费率", "扣款账户"]
+}

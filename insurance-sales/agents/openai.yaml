@@ -1,0 +1,4 @@
+interface:
+  display_name: "Insurance Sales"
+  short_description: "保险客户分诊、沟通问答、方案解释、异议处理与销售复盘"
+  default_prompt: "Use insurance-sales to analyse the client conversation with quoted evidence, separate facts from inferences, identify missing information, and draft a non-coercive reply. Never assume the client will buy."

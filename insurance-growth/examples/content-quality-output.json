@@ -1,0 +1,39 @@
+{
+  "case_id": "CASE-G-DEMO-001",
+  "errors": [],
+  "limits": "Deterministic checks only. Does not verify truth, product terms, platform policy, image rights, or customer consent. Human review remains required.",
+  "metrics": {
+    "body_lengths": {
+      "moments": 108,
+      "short_video": 117,
+      "xiaohongshu": 153
+    },
+    "fact_refs": {
+      "moments": [
+        "EV-G-001",
+        "EV-G-002"
+      ],
+      "short_video": [
+        "EV-G-001",
+        "EV-G-002"
+      ],
+      "xiaohongshu": [
+        "EV-G-001",
+        "EV-G-002"
+      ]
+    },
+    "pairwise_similarity": {
+      "moments|short_video": 0.0,
+      "moments|xiaohongshu": 0.0041,
+      "short_video|xiaohongshu": 0.0159
+    }
+  },
+  "platforms_checked": [
+    "moments",
+    "short_video",
+    "xiaohongshu"
+  ],
+  "status": "pass",
+  "task_id": "TASK-G-DEMO-001",
+  "warnings": []
+}

@@ -1,0 +1,43 @@
+{
+  "decision": "在有限人力下选择客户服务试点方案（虚构）",
+  "as_of": "2026-11-10",
+  "weights_confirmed": false,
+  "criteria": [
+    {
+      "id": "cost",
+      "label": "启动成本",
+      "weight": 0.3,
+      "direction": "lower_is_better",
+      "verifiable_metric": "前 4 周实际支出（CNY）"
+    },
+    {
+      "id": "learning",
+      "label": "学习速度",
+      "weight": 0.5,
+      "direction": "higher_is_better",
+      "verifiable_metric": "2 周内完成的合格澄清访谈数"
+    },
+    {
+      "id": "risk",
+      "label": "交付与合规返工",
+      "weight": 0.2,
+      "direction": "lower_is_better",
+      "verifiable_metric": "需人工返工的事项数"
+    }
+  ],
+  "options": [
+    {
+      "id": "pilot_a",
+      "label": "小范围试点",
+      "scores": {"cost": 2, "learning": 4, "risk": 2},
+      "constraint_violations": []
+    },
+    {
+      "id": "pilot_b",
+      "label": "直接扩张",
+      "scores": {"cost": 5, "learning": 5, "risk": 5},
+      "constraint_violations": ["超过现有交付人力"]
+    }
+  ],
+  "non_quantified": ["团队学习意愿", "客户隐私审查时间"]
+}

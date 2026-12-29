@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Insurance Agent Skills Lead Card",
+  "description": "A pseudonymous lead card for handoff from growth to sales. It intentionally has no fields for names, phone numbers, identity numbers, or policy numbers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "lead_id",
+    "case_id",
+    "source_channel",
+    "jurisdiction",
+    "created_at",
+    "consent_status",
+    "topic",
+    "observed_request",
+    "stage",
+    "recommended_skill",
+    "recommended_next_action",
+    "evidence_refs",
+    "unknown_fields",
+    "sensitivity",
+    "human_review_required"
+  ],
+  "properties": {
+    "lead_id": {
+      "type": "string",
+      "pattern": "^LEAD-[A-Z0-9][A-Z0-9_-]{2,63}$"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^CASE-[A-Z0-9][A-Z0-9_-]{2,63}$"
+    },
+    "source_channel": {
+      "type": "string",
+      "enum": [
+        "content_social",
+        "referral",
+        "event",
+        "outbound_permitted",
+        "inbound_message",
+        "service_followup",
+        "unknown"
+      ]
+    },
+    "jurisdiction": {
+      "type": "string",
+      "enum": ["CN_MAINLAND", "HK", "GENERAL", "UNKNOWN"]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "consent_status": {
+      "type": "string",
+      "enum": ["explicit", "inferred_limited", "not_provided", "withdrawn"]
+    },
+    "topic": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "observed_request": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "What the person actually said or did, without inferred motive."
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "new_signal",
+        "curious",
+        "needs_clarification",
+        "actively_considering",
+        "service_request",
+        "not_a_fit",
+        "unknown"
+      ]
+    },
+    "audience_hypotheses": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "basis", "confidence"],
+        "properties": {
+          "label": {"type": "string", "maxLength": 120},
+          "basis": {"type": "string", "maxLength": 500},
+          "confidence": {"type": "string", "enum": ["high", "medium", "low"]}
+        }
+      }
+    },
+    "recommended_skill": {
+      "type": "string",
+      "enum": ["insurance-sales", "insurance-advisor", "human-review"]
+    },
+    "recommended_next_action": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^EV-[A-Z0-9][A-Z0-9_-]{2,63}$"
+      }
+    },
+    "unknown_fields": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "maxLength": 200}
+    },
+    "sensitivity": {
+      "type": "string",
+      "enum": ["low", "moderate", "high"]
+    },
+    "human_review_required": {
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  }
+}

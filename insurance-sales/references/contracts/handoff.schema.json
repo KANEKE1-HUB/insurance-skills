@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Insurance Agent Skills Cross-Skill Handoff",
+  "description": "A portable handoff envelope. When the environment cannot invoke the target skill directly, execution_mode MUST be manual_handoff and handoff_summary MUST be present.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "handoff_id",
+    "case_id",
+    "source_skill",
+    "target_skill",
+    "task_intent",
+    "jurisdiction",
+    "verified_facts",
+    "unknown_fields",
+    "evidence_refs",
+    "consent_status",
+    "recommended_next_action",
+    "human_review_required",
+    "execution_mode",
+    "handoff_summary",
+    "created_at"
+  ],
+  "properties": {
+    "handoff_id": {
+      "type": "string",
+      "pattern": "^HO-[A-Z0-9][A-Z0-9_-]{2,63}$"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^CASE-[A-Z0-9][A-Z0-9_-]{2,63}$"
+    },
+    "source_skill": {
+      "type": "string",
+      "enum": ["insurance-growth", "insurance-sales", "insurance-advisor"]
+    },
+    "target_skill": {
+      "type": "string",
+      "enum": ["insurance-growth", "insurance-sales", "insurance-advisor", "human-review"]
+    },
+    "task_intent": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 500
+    },
+    "jurisdiction": {
+      "type": "string",
+      "enum": ["CN_MAINLAND", "HK", "GENERAL", "UNKNOWN"]
+    },
+    "verified_facts": {
+      "type": "array",
+      "description": "Only claims supported by evidence. Empty is allowed when the honest answer is 'unknown'.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim", "evidence_id"],
+        "properties": {
+          "claim": {"type": "string", "minLength": 1, "maxLength": 1000},
+          "evidence_id": {"type": "string", "pattern": "^EV-[A-Z0-9][A-Z0-9_-]{2,63}$"}
+        }
+      }
+    },
+    "unknown_fields": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "maxLength": 200}
+    },
+    "evidence_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^EV-[A-Z0-9][A-Z0-9_-]{2,63}$"}
+    },
+    "consent_status": {
+      "type": "string",
+      "enum": ["explicit", "inferred_limited", "not_provided", "withdrawn"]
+    },
+    "recommended_next_action": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "human_review_required": {
+      "type": "boolean"
+    },
+    "execution_mode": {
+      "type": "string",
+      "enum": ["direct_call", "manual_handoff"]
+    },
+    "handoff_summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "Copy-paste summary for a human or another agent. Must not contain prohibited personal data."
+    },
+    "risk_flags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "missing_source",
+          "contradictory_facts",
+          "jurisdiction_mismatch",
+          "consent_limited",
+          "sensitive_data_removed",
+          "professional_review_required",
+          "calculation_assumptions",
+          "product_terms_unverified"
+        ]
+      }
+    },
+    "client_context_ref": {
+      "type": "string",
+      "pattern": "^CASE-[A-Z0-9][A-Z0-9_-]{2,63}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
