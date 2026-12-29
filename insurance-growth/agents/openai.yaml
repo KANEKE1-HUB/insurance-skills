@@ -1,4 +1,4 @@
 interface:
-  display_name: "Insurance Growth"
+  display_name: "飓风AI保险获客·内容创作"
   short_description: "保险内容获客、定位、多平台改写与触达复盘"
   default_prompt: "Use insurance-growth to turn one verified source into platform-specific insurance content, include a fact ledger, and flag what needs human review."

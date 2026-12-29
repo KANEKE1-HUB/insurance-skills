@@ -1,6 +1,9 @@
 ---
 name: insurance-growth
-description: 保险内容获客与关系经营。用于保险顾问的账号定位、目标客群分析、个人品牌与内容策略、把一份真实素材改写成朋友圈/视频号/小红书/公众号/长视频版本、设计低压力客户触达，以及复盘内容获客效果。Use when the user asks for insurance content, positioning, audience analysis, social posts, video scripts, content calendars, lead nurturing, or outreach review. Do not use for product recommendations, policy comparisons, underwriting, claims decisions, pension calculations, or individualized financial/legal/medical advice; hand those to insurance-sales or insurance-advisor.
+display_name: "飓风AI保险获客·内容创作"
+display_name_zh: "飓风AI保险获客·内容创作"
+display_name_en: "Insurance Growth"
+description: 飓风AI保险获客·内容创作。保险内容获客与关系经营。用于保险顾问的账号定位、目标客群分析、个人品牌与内容策略、把一份真实素材改写成朋友圈/视频号/小红书/公众号/长视频版本、设计低压力客户触达，以及复盘内容获客效果。Use when the user asks for insurance content, positioning, audience analysis, social posts, video scripts, content calendars, lead nurturing, or outreach review. Do not use for product recommendations, policy comparisons, underwriting, claims decisions, pension calculations, or individualized financial/legal/medical advice; hand those to insurance-sales or insurance-advisor.
 license: MIT
 compatibility: Codex and Agent Skills compatible clients. Optional deterministic quality check needs Python 3.11+ and only the standard library; core workflows need no network or third-party package.
 metadata:
@@ -10,7 +13,7 @@ metadata:
   last_reviewed: "2026-11-10"
 ---
 
-# insurance-growth：内容获客与关系经营
+# 飓风AI保险获客·内容创作（insurance-growth）：内容获客与关系经营
 
 把保险顾问的真实工作素材变成**可核实、平台适配、低压力**的内容与触达动作。本 Skill 不写“万能爆款”，不编客户故事，不用恐惧或羞耻推动成交。
 

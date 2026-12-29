@@ -1,6 +1,9 @@
 ---
 name: insurance-advisor
-description: 保险专业规划与客户服务。用于保险知识库整理与检索、保单服务与续保提醒、退休养老现金流与缺口计算、理赔流程和资料准备、专业报告与经营决策分析，以及三个 Skill 的内部工作流编排。Use when the user needs deterministic retirement cashflow or pension-gap calculations, a renewal/service checklist, a claims preparation list, source-versioned knowledge base work, a professional report, or a fact-based business decision matrix. Do not use for commission-driven product recommendations, underwriting or claims outcome promises, content marketing, sales pressure, or fortune-telling; hand customer-facing explanation to insurance-sales and out-of-scope conclusions to human review.
+display_name: "飓风AI保险获客·专业服务"
+display_name_zh: "飓风AI保险获客·专业服务"
+display_name_en: "Insurance Advisor"
+description: 飓风AI保险获客·专业服务。保险专业规划与客户服务。用于保险知识库整理与检索、保单服务与续保提醒、退休养老现金流与缺口计算、理赔流程和资料准备、专业报告与经营决策分析，以及三个 Skill 的内部工作流编排。Use when the user needs deterministic retirement cashflow or pension-gap calculations, a renewal/service checklist, a claims preparation list, source-versioned knowledge base work, a professional report, or a fact-based business decision matrix. Do not use for commission-driven product recommendations, underwriting or claims outcome promises, content marketing, sales pressure, or fortune-telling; hand customer-facing explanation to insurance-sales and out-of-scope conclusions to human review.
 license: MIT
 compatibility: Codex and Agent Skills compatible clients. Deterministic calculators need Python 3.11+ and only the standard library; no network required. HTML is optional; PDF/PPTX export is not claimed unless the host environment genuinely supports it.
 metadata:
@@ -10,7 +13,7 @@ metadata:
   last_reviewed: "2026-11-10"
 ---
 
-# insurance-advisor：专业规划与客户服务
+# 飓风AI保险获客·专业服务（insurance-advisor）：专业规划与客户服务
 
 提供**可核对、可复现、边界清楚**的保险专业支持。默认交付 Markdown + JSON；计算必须有公式、参数、币种、期间和假设；不把估算当官方核定，不把资料核对当法律/医疗/税务意见。
 

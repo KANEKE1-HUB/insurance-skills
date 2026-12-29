@@ -1,6 +1,6 @@
 {
   "archive_root": "insurance-advisor",
-  "built_at": "2026-11-10T11:15:07+00:00",
+  "built_at": "2026-12-29T12:41:04+00:00",
   "entrypoint": "SKILL.md",
   "files": {
     "LICENSE": {
@@ -8,16 +8,16 @@
       "sha256": "2d2a84e2dea381b56348c393ccd952c9426ca7c0d9583230a63816cf816f93d0"
     },
     "README.md": {
-      "bytes": 1073,
-      "sha256": "ea0f6f0155210463e1d4bf6e6aafb3c363989a0930b9ef6fb428df8883c70dc4"
+      "bytes": 1113,
+      "sha256": "21c55a75a100a266d272038bdb1bd30e7b04d5fafd44b19b9a3b68f2a3c5a07f"
     },
     "SKILL.md": {
-      "bytes": 18454,
-      "sha256": "384ed1c62b134c2c207d69a7c6ea597d4cfa316ac2a25ee573fdc94d251414f2"
+      "bytes": 18673,
+      "sha256": "5082d89914289de68c0520169d931418e2b6d9a26a94aa93546a228e7c7d24e9"
     },
     "agents/openai.yaml": {
-      "bytes": 366,
-      "sha256": "05b6098b8b4ce524a72f9d2b717e703614610a08f97cd4435f015eef28379ee9"
+      "bytes": 383,
+      "sha256": "85f4fd8df3b1271fe4c4e4a6d89dec63d585b065487c31c394e6706ff239c78e"
     },
     "examples/decision-matrix.json": {
       "bytes": 1156,

@@ -1,6 +1,6 @@
 {
   "archive_root": "insurance-sales",
-  "built_at": "2026-11-10T11:15:07+00:00",
+  "built_at": "2026-12-29T12:41:03+00:00",
   "entrypoint": "SKILL.md",
   "files": {
     "LICENSE": {
@@ -8,16 +8,16 @@
       "sha256": "2d2a84e2dea381b56348c393ccd952c9426ca7c0d9583230a63816cf816f93d0"
     },
     "README.md": {
-      "bytes": 1065,
-      "sha256": "ff3b35d42d2082a98775318c8dd5d95864ad0be7264bc1e569104cf76d8d8be7"
+      "bytes": 1105,
+      "sha256": "7c0aa4d82bb0a78abc7438e6847d00ffbf2fda41c2697bdef35ba14c566fff49"
     },
     "SKILL.md": {
-      "bytes": 16374,
-      "sha256": "bcbe9964be323e20b2c690ce8f50734e3dd0a8a36fd63f4faba6f1ccb42d73cd"
+      "bytes": 16591,
+      "sha256": "fb58d0b668e6526d80813cb51261982574e66379784cf6efc44c4e22a648e0e2"
     },
     "agents/openai.yaml": {
-      "bytes": 372,
-      "sha256": "30445f72f4b0924f38b8a2ce3c18d9b92d72af5c42af7257b1139e5b0018dbb5"
+      "bytes": 391,
+      "sha256": "e4704ca95c0694b5014c4bd645213d63f8751c385911d028c2ff4dd7ebb02d90"
     },
     "examples/consider-premium-output.json": {
       "bytes": 2907,

@@ -1,6 +1,9 @@
 ---
 name: insurance-sales
-description: 保险客户问答与销售转化。用于根据聊天记录判断咨询阶段、区分客户原话与顾问推断、识别信息缺口、生成可直接发送的参考回复、设计追问、解释保险方案与处理异议、进行销售复盘和跨 Skill 交接。Use when the user provides an insurance client conversation and asks what stage the client is in, how to reply, whether to proceed, what to ask next, how to explain a plan, or how to review a sales conversation. Do not use for pension calculations, product-term verification, underwriting or claims decisions, or manipulative closing; hand off to insurance-advisor or human review.
+display_name: "飓风AI保险获客·客户沟通"
+display_name_zh: "飓风AI保险获客·客户沟通"
+display_name_en: "Insurance Sales"
+description: 飓风AI保险获客·客户沟通。保险客户问答与销售转化。用于根据聊天记录判断咨询阶段、区分客户原话与顾问推断、识别信息缺口、生成可直接发送的参考回复、设计追问、解释保险方案与处理异议、进行销售复盘和跨 Skill 交接。Use when the user provides an insurance client conversation and asks what stage the client is in, how to reply, whether to proceed, what to ask next, how to explain a plan, or how to review a sales conversation. Do not use for pension calculations, product-term verification, underwriting or claims decisions, or manipulative closing; hand off to insurance-advisor or human review.
 license: MIT
 compatibility: Codex and Agent Skills compatible clients. Optional deterministic transcript review needs Python 3.11+ and only the standard library; no network required.
 metadata:
@@ -10,7 +13,7 @@ metadata:
   last_reviewed: "2026-11-10"
 ---
 
-# insurance-sales：客户问答与销售转化
+# 飓风AI保险获客·客户沟通（insurance-sales）：客户问答与销售转化
 
 把客户对话变成**有证据的下一步**，而不是“读心术”或强压成交。核心原则：客户原话是证据，顾问判断是假设；信息不足就补信息，不适合推进就明确说明。
 

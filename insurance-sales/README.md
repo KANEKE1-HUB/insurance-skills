@@ -1,4 +1,4 @@
-# insurance-sales
+# 飓风AI保险获客·客户沟通（insurance-sales）
 
 Version 1.0.0 · MIT License
 

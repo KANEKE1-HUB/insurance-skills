@@ -1,4 +1,4 @@
-# insurance-growth
+# 飓风AI保险获客·内容创作（insurance-growth）
 
 Version 1.0.0 · MIT License
 

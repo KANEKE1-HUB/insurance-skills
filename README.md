@@ -1,12 +1,12 @@
-# 保险顾问 AI 技能
+# 飓风AI保险获客
 
-三个可以装进 AI 工具（例如 WorkBuddy）的技能，版本 1.0.0。
+保险顾问的 AI 技能，共三个，可以装进 AI 工具（例如 WorkBuddy），版本 1.0.0。
 
-| 技能 | 用途 |
-|---|---|
-| [insurance-sales](insurance-sales/) | 客户沟通：看懂客户聊天，写出得体的回复 |
-| [insurance-growth](insurance-growth/) | 内容获客：把真实素材写成各平台的内容 |
-| [insurance-advisor](insurance-advisor/) | 专业服务：退休现金流、续保提醒、理赔资料整理 |
+| 名称 | 提问时用的英文名 | 用途 |
+|---|---|---|
+| 飓风AI保险获客·客户沟通 | [insurance-sales](insurance-sales/) | 看懂客户聊天，写出得体的回复 |
+| 飓风AI保险获客·内容创作 | [insurance-growth](insurance-growth/) | 把真实素材写成各平台的内容 |
+| 飓风AI保险获客·专业服务 | [insurance-advisor](insurance-advisor/) | 退休现金流、续保提醒、理赔资料整理 |
 
 ## 在 WorkBuddy 里安装
 
@@ -14,6 +14,8 @@
 2. 打开“专家·技能·连接器”→“技能”→“+ 添加技能”→“上传技能”。
 3. 点“选择 ZIP 文件”，选中一个，等安全检测显示“安全”后，点“继续安装”。
 4. 三个分别上传，装好后点“新建任务”开始使用。
+
+如果提示“已存在名为……的技能”，说明装过旧版：在“已安装”里点开它，点“…”→“卸载”，再重新上传。
 
 ## 注意
 

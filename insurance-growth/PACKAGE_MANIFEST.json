@@ -1,6 +1,6 @@
 {
   "archive_root": "insurance-growth",
-  "built_at": "2026-11-10T11:15:06+00:00",
+  "built_at": "2026-12-29T12:41:03+00:00",
   "entrypoint": "SKILL.md",
   "files": {
     "LICENSE": {
@@ -8,16 +8,16 @@
       "sha256": "2d2a84e2dea381b56348c393ccd952c9426ca7c0d9583230a63816cf816f93d0"
     },
     "README.md": {
-      "bytes": 1067,
-      "sha256": "ae02653176c879a7ddfc567a56a6fe08f3bef4fcef625228d6f619bb5bb314f0"
+      "bytes": 1107,
+      "sha256": "3440a7b380be13758dfc848d6310894172cbecdaf02717c86197cb5e14f96ffe"
     },
     "SKILL.md": {
-      "bytes": 15275,
-      "sha256": "f8e87ff3853817147bb7f451176b19e49d6b06de3ba5d7baef3f459c1ffdedaa"
+      "bytes": 15493,
+      "sha256": "3013163acf35acd400d07b60faa63deec96f33cf9e35b1d8852e7448760d319c"
     },
     "agents/openai.yaml": {
-      "bytes": 298,
-      "sha256": "ce14b535c480de6dc7e58dbd3b9bc231659819674e3f38e8430e40c26f009c2a"
+      "bytes": 316,
+      "sha256": "0bd92d7c1559adfc0eb7ad54d13efc6ec2b9f8bb04f100f4812d0144f5240fc4"
     },
     "examples/content-quality-output.json": {
       "bytes": 868,
