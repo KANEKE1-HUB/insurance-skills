@@ -8,9 +8,13 @@
 | 飓风AI保险获客·内容创作 | [insurance-growth](insurance-growth/) | 把真实素材写成各平台的内容 |
 | 飓风AI保险获客·专业服务 | [insurance-advisor](insurance-advisor/) | 退休现金流、续保提醒、理赔资料整理 |
 
+## 一次下载全部
+
+**[下载学员包](https://github.com/KANEKE1-HUB/insurance-skills/raw/main/%E9%A3%93%E9%A3%8EAI%E4%BF%9D%E9%99%A9%E8%8E%B7%E5%AE%A2-%E5%AD%A6%E5%91%98%E5%8C%85.zip)**：含三个安装包、学员使用手册和安装说明。下载后先解压，再把里面的三个安装包分别上传到 WorkBuddy。
+
 ## 在 WorkBuddy 里安装
 
-1. 从 [zips](zips/) 下载三个压缩包，不用解压。
+1. 准备好三个安装包：用学员包里的，或从 [zips](zips/) 单独下载。这三个不用解压。
 2. 打开“专家·技能·连接器”→“技能”→“+ 添加技能”→“上传技能”。
 3. 点“选择 ZIP 文件”，选中一个，等安全检测显示“安全”后，点“继续安装”。
 4. 三个分别上传，装好后点“新建任务”开始使用。
